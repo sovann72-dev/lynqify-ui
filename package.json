@@ -5,9 +5,7 @@
   "type": "module",
   "scripts": {
     "start": "vite",
-    "dev": "FORCE_COLOR=1 env-cmd -f .env.local vite --host",
     "start:local": "env-cmd -f .env.local vite",
-    "start:dev": "env-cmd -f .env vite",
     "build": "NODE_OPTIONS=--max_old_space_size=8192 vite build",
     "build:win": "set NODE_OPTIONS=--max_old_space_size=8192 && vite build",
     "lint": "eslint src --ext .ts,.tsx,.js,.jsx && yarn check-types",
