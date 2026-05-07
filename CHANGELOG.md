@@ -23,7 +23,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Enabled `vite-tsconfig-paths` for native TypeScript alias support in Vite.
+- Downgraded `lint-staged` to version 15 to maintain compatibility with Node.js v22.22.0.
+- Updated `@tiptap` dependencies to v3.22.5.
 - Refined ESLint and Prettier configuration for enhanced code quality.
+
+### Fixed
+
+- Resolved broken path aliases and missing imports in RichTextEditor extensions.
 
 [Unreleased]: https://github.com/lynqify/lynqify-ui/compare/v1.0.0...HEAD
 [1.0.0]: https://github.com/lynqify/lynqify-ui/releases/tag/v1.0.0
