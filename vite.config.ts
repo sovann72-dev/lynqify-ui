@@ -17,18 +17,18 @@ export default defineConfig({
   ],
   build: {
     lib: {
-      entry: resolve(__dirname, 'src/index.ts'),
+      entry: {
+        index: resolve(__dirname, 'src/index.ts'),
+        'tiptap/react': resolve(__dirname, 'src/tiptap/react.ts'),
+        'tiptap/core': resolve(__dirname, 'src/tiptap/core.ts'),
+      },
       name: 'LynqifyUI',
-      fileName: 'lynqify-ui',
-      formats: ['es', 'umd'],
+      fileName: (format, entryName) =>
+        `${entryName === 'index' ? 'lynqify-ui' : entryName}.${format === 'es' ? 'js' : 'umd.cjs'}`,
+      formats: ['es'],
     },
     rollupOptions: {
-      external: [
-        'react',
-        'react-dom',
-        '@tiptap/core',
-        '@tiptap/react',
-      ],
+      external: ['react', 'react-dom'],
       output: {
         globals: {
           react: 'React',

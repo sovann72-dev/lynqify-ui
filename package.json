@@ -1,9 +1,22 @@
 {
   "name": "@sovann72-dev/lynqify-ui",
   "version": "1.0.4",
-  "main": "dist/lynqify-ui.umd.cjs",
   "module": "dist/lynqify-ui.js",
   "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/lynqify-ui.js"
+    },
+    "./tiptap/react": {
+      "types": "./dist/tiptap/react.d.ts",
+      "import": "./dist/tiptap/react.js"
+    },
+    "./tiptap/core": {
+      "types": "./dist/tiptap/core.d.ts",
+      "import": "./dist/tiptap/core.js"
+    }
+  },
   "files": [
     "dist"
   ],
