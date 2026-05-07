@@ -37,7 +37,7 @@ export const ListIndentIntegration = Extension.create({
     return [
       // Indent attribute transfer plugin
       new Plugin({
-        appendTransaction: (transactions, oldState, newState) => {
+        appendTransaction: (transactions, _oldState, newState) => {
           // Only process if document changed
           if (!transactions.find((t) => t.docChanged)) {
             return null;
@@ -95,7 +95,7 @@ export const ListIndentIntegration = Extension.create({
             // Convert padding-left or margin-left to indent attributes
             const wordIndentRegex =
               /<p[^>]*style="[^"]*(?:padding|margin)-left:\s*(\d+)(?:px|pt|em)[^"]*"[^>]*>/gi;
-            html = html.replace(wordIndentRegex, (match, pixels) => {
+            html = html.replace(wordIndentRegex, (_match, pixels) => {
               const indentLevel = Math.floor(parseInt(pixels, 10) / 40); // 40px ≈ 1 indent level
               return `<p data-indent="${indentLevel}">`;
             });

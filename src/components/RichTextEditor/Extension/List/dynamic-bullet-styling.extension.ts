@@ -8,7 +8,7 @@ export const DynamicBulletStyling = Extension.create({
     return [
       new Plugin({
         key: new PluginKey('dynamicBulletStyling'),
-        appendTransaction: (transactions, oldState, newState) => {
+        appendTransaction: (_transactions, _oldState, newState) => {
           const tr = newState.tr;
           let modified = false;
           newState.doc.descendants((node, pos) => {

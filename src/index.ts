@@ -1,4 +1,5 @@
 export * from './components/RichTextEditor/Extension/extensions';
+export { Editor, type EditorEvents, useEditor, EditorContent } from '@tiptap/react';
 
 // Tiptap Extensions
 export { default as Bold } from '@tiptap/extension-bold';
@@ -30,6 +31,7 @@ export { CharacterCount, Placeholder, UndoRedo as History } from '@tiptap/extens
 
 // Internal Extensions
 export { CustomParagraph } from './components/RichTextEditor/Extension/custom-paragraph.extension';
+export { CustomLink } from './components/RichTextEditor/Extension/custom-link.extension';
 export { IndentExtension } from './components/RichTextEditor/Extension/Indent/indent.extension';
 export {
   CustomListItem,
@@ -42,6 +44,8 @@ export { FontSize } from './components/RichTextEditor/Extension/tiptap-extension
 export { LineHeight } from './components/RichTextEditor/Extension/tiptap-extension-lineheight';
 export { MentionStorage } from './components/RichTextEditor/Extension/mentionstorage.extension';
 export { BatchSegmentImagesExtension } from './components/RichTextEditor/Extension/batch-segment-images.extension';
+export { ImageResize } from './components/RichTextEditor/Extension/Image/ImageResize';
+export type { ResizeLimits } from './components/RichTextEditor/Extension/Image/ImageResize';
 export type {
   BatchImage,
   BatchSegmentImagesOptions,

@@ -9,13 +9,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Initial project setup with Vite, React, and TypeScript.
-- Core design system implementation (Tailwind CSS configuration and global styles).
-- Project environment configuration (.env.example, .nvmrc).
-- Comprehensive documentation for NPM publishing workflow and distribution standards.
-- Storybook development guides and best practices for component isolation.
-- Husky and Lint-staged configuration guides for automated pre-commit hooks.
-- Standardized changelog management strategy and workflow documentation.
+- New `ImageResize` extension for Tiptap with interactive resizing handles and layout controls.
+- `CustomLink` extension for enhanced link handling and attribute management.
+- Re-exported core Tiptap hooks and components (`Editor`, `useEditor`, `EditorContent`) from the library root.
+
+### Changed
+
+- Refactored various extensions to use `type` imports for better TypeScript compliance and build performance.
+- Enabled `incremental` compilation in `tsconfig.json` for faster development cycles.
+- Prefixed unused parameters with `_` to satisfy strict linting rules.
+- Updated `ALL_EXTENSIONS` and `BASE_EXTENSIONS` to utilize `ImageResize` and `CustomLink` instead of standard defaults.
+- Refined ESLint configuration for consistent code styling and removed redundant folder naming rules.
+
+### Fixed
+
+- Resolved multiple TypeScript compilation errors related to `verbatimModuleSyntax` and type-only dependencies.
+- Fixed unused variable warnings in `DynamicBulletStyling` and `ListIndentIntegration` extensions.
+
 - Integrated Husky for Git hook management.
 - Configured Lint-staged for automated linting and formatting on pre-commit.
 - Implemented Commitlint to enforce Conventional Commits.

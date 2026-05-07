@@ -1,4 +1,4 @@
-import { ShortcutHandler, isListParent, isList, isTextNode } from './indent.types';
+import { type ShortcutHandler, isListParent, isList, isTextNode } from './indent.types';
 
 /**
  * WHY: When a user highlights across multiple lines or list items,

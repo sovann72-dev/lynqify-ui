@@ -5,9 +5,7 @@ import FileHandler from '@tiptap/extension-file-handler';
 import HardBreak from '@tiptap/extension-hard-break';
 import Heading from '@tiptap/extension-heading';
 import Highlight from '@tiptap/extension-highlight';
-import Image from '@tiptap/extension-image';
 import Italic from '@tiptap/extension-italic';
-import Link from '@tiptap/extension-link';
 import {
   BulletList,
   OrderedList,
@@ -24,11 +22,13 @@ import TextAlign from '@tiptap/extension-text-align';
 import { TextStyle } from '@tiptap/extension-text-style';
 import Underline from '@tiptap/extension-underline';
 import { CharacterCount, Placeholder, UndoRedo as History } from '@tiptap/extensions';
+import { CustomLink } from '@/components/RichTextEditor/Extension/custom-link.extension';
 import { CustomParagraph } from '@/components/RichTextEditor/Extension/custom-paragraph.extension';
+import { ImageResize } from '@/components/RichTextEditor/Extension/Image/ImageResize';
 import { IndentExtension } from '@/components/RichTextEditor/Extension/Indent/indent.extension';
 import {
-  CustomListItem,
   CustomBulletList,
+  CustomListItem,
   CustomOrderedList,
 } from '@/components/RichTextEditor/Extension/List/custom-list-item.extension';
 import { DynamicBulletStyling } from '@/components/RichTextEditor/Extension/List/dynamic-bullet-styling.extension';
@@ -44,8 +44,8 @@ export const ALL_EXTENSIONS = [
   FileHandler,
   Heading,
   Highlight,
-  Image,
-  Link,
+  ImageResize,
+  CustomLink,
   ListItem,
   ListKeymap,
   Mention,
@@ -101,6 +101,7 @@ export const BASE_EXTENSIONS = [
   CustomBulletList, // T009: BulletList with indent attribute
   // No custom keymap, just dynamic styling
   DynamicBulletStyling,
+  ImageResize,
   ListIndentIntegration, // T029: Indent attribute transfer (FR-020, FR-021, FR-023)
 
   TextAlign.configure({
@@ -113,6 +114,7 @@ export const BASE_EXTENSIONS = [
     keepAttributes: true,
   }),
 
+  CustomLink,
   // Must be last to have highest keyboard shortcut priority
   IndentExtension,
 ];

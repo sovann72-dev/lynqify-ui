@@ -1,7 +1,8 @@
 import { NodeRange } from '@tiptap/pm/model';
 import { liftTarget } from '@tiptap/pm/transform';
 
-import { ShortcutHandler, isListParent, isList, isTextNode } from './indent.types';
+import { isListParent, isList, isTextNode } from './indent.types';
+import type { ShortcutHandler } from './indent.types';
 
 /**
  * WHY: When a user highlights across multiple lines or list items,
