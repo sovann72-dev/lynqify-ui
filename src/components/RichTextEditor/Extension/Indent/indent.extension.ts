@@ -1,7 +1,6 @@
-import { Plugin, Transaction } from '@tiptap/pm/state';
-import { CommandProps, Extension } from '@tiptap/react';
+import { Plugin, type Transaction } from '@tiptap/pm/state';
+import { type CommandProps, Extension } from '@tiptap/react';
 
-import { handleOutdentMultiNodeSelection } from 'src/components/RichTextEditor/Extension/Indent/outdent.handlers';
 import {
   handleBackspaceOutdentAtLineStart,
   handleBackspaceDeleteEmptyIndentedLine,
@@ -13,12 +12,13 @@ import {
   handleIndentTextNode,
 } from './indent.handlers';
 import {
-  ShortcutContext,
+  type ShortcutContext,
   isListParent,
   isTextNode,
   runChain,
   runIndentChain,
 } from './indent.types';
+import { handleOutdentMultiNodeSelection } from './outdent.handlers';
 import {
   handleShiftTabMultiNodeSelection,
   handleShiftTabFromEmptyParagraphAfterList,

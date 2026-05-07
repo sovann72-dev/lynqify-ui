@@ -1,9 +1,9 @@
 import * as React from 'react';
-import { CommandProps, Node } from '@tiptap/core';
+import { type CommandProps, Node } from '@tiptap/core';
 import { NodeSelection, Plugin, TextSelection } from '@tiptap/pm/state';
 import { createRoot } from 'react-dom/client';
-import BatchImageGalleryNodeView from 'src/components/NoteEditor/BatchImageGalleryNodeView';
-import { BatchImage, BatchSegmentImagesOptions } from './batch-segment-images.types';
+import BatchImageGalleryNodeView from '../../NoteEditor/BatchImageGalleryNodeView';
+import type { BatchImage, BatchSegmentImagesOptions } from './batch-segment-images.types';
 
 export type { BatchImage, BatchSegmentImagesOptions };
 
@@ -17,6 +17,12 @@ declare module '@tiptap/core' {
         batchId: string;
         images: BatchImage[];
       }) => ReturnType;
+    };
+  }
+
+  interface Storage {
+    batchSegmentImages: {
+      imageRegistry: Map<string, BatchImage[]>;
     };
   }
 }
