@@ -1,8 +1,9 @@
 import * as React from 'react';
+import { Editor } from '@tiptap/core';
 import Document from '@tiptap/extension-document';
 import Paragraph from '@tiptap/extension-paragraph';
 import Text from '@tiptap/extension-text';
-import { EditorContent, useEditor } from '@tiptap/react';
+import { EditorContent } from '@tiptap/react';
 
 import { ImageResize } from '../image-resize';
 
@@ -13,15 +14,25 @@ const ImageResizeTestBench = ({
   initialContent?: string;
   options?: any;
 }) => {
+  const [editor, setEditor] = React.useState<any>(null);
   const [html, setHtml] = React.useState(initialContent);
 
-  const editor = useEditor({
-    extensions: [Document, Text, Paragraph, ImageResize.configure(options)],
-    content: initialContent,
-    onUpdate: ({ editor }) => {
-      setHtml(editor.getHTML());
-    },
-  });
+  React.useEffect(() => {
+    const instance = new Editor({
+      extensions: [Document, Text, Paragraph, ImageResize.configure(options)],
+      content: initialContent,
+      onUpdate: ({ editor }) => {
+        setHtml(editor.getHTML());
+      },
+    });
+
+    setEditor(instance);
+
+    return () => {
+      instance.destroy();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   if (!editor) return null;
 

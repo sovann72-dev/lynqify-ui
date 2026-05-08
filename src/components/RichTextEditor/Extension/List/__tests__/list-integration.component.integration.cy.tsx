@@ -1,8 +1,9 @@
 import * as React from 'react';
+import { Editor } from '@tiptap/core';
 import Document from '@tiptap/extension-document';
 import Heading from '@tiptap/extension-heading';
 import Text from '@tiptap/extension-text';
-import { EditorContent, useEditor } from '@tiptap/react';
+import { EditorContent } from '@tiptap/react';
 import { CustomParagraph } from '../../custom-paragraph.extension';
 import { ListIndentIntegration } from '../../list-indent-integration.extension';
 import { CustomBulletList, CustomOrderedList, CustomListItem } from '../custom-list-item.extension';
@@ -29,27 +30,35 @@ const CustomListItemExtended = CustomListItem.extend({
 });
 
 const ListTestBench = ({ initialContent = '' }: { initialContent?: string }) => {
-  const editor = useEditor({
-    extensions: [
-      Document,
-      Text,
-      CustomParagraph,
-      CustomHeading,
-      CustomBulletList,
-      CustomOrderedList,
-      CustomListItemExtended,
-      DynamicBulletStyling,
-      ListIndentIntegration,
-    ],
-    content: '', // Start empty
-  });
+  const [editor, setEditor] = React.useState<any>(null);
 
-  // Use an effect to set content once editor is ready
   React.useEffect(() => {
-    if (editor && initialContent) {
-      editor.commands.setContent(initialContent);
+    const instance = new Editor({
+      extensions: [
+        Document,
+        Text,
+        CustomParagraph,
+        CustomHeading,
+        CustomBulletList,
+        CustomOrderedList,
+        CustomListItemExtended,
+        DynamicBulletStyling,
+        ListIndentIntegration,
+      ],
+      content: '',
+    });
+
+    if (initialContent) {
+      instance.commands.setContent(initialContent);
     }
-  }, [editor, initialContent]);
+
+    setEditor(instance);
+
+    return () => {
+      instance.destroy();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   if (!editor) return null;
 
