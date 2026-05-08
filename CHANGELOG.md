@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Added `test:e2e` and `test:components` scripts to `package.json` for running Cypress tests in Chrome.
 - Implemented comprehensive integration tests for list indentation and dynamic styling (Vitest & Cypress).
+- Added comprehensive unit and integration tests for `ImageResize` extension (Vitest & Cypress).
 
 ### Changed
 
@@ -23,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Fixed indentation transfer logic in `ListIndentIntegration` tests for nested list structures.
 - Resolved incorrect padding calculations in list extensions where Level 0 and Level 1 were visually identical.
+- Fixed `parseHTML` and `renderHTML` in `ImageResize` extension to correctly handle `containerStyle` and maintain attributes.
 
 ## [1.0.8] - 2026-05-08
 
