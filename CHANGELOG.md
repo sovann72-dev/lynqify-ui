@@ -5,7 +5,32 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Added `test:e2e` and `test:components` scripts to `package.json` for running Cypress tests in Chrome.
+- Implemented comprehensive integration tests for list indentation and dynamic styling (Vitest & Cypress).
+
+### Changed
+
+- Improved `CustomBulletList` and `CustomOrderedList` to include 20px base padding for markers.
+- Refactored `DynamicBulletStyling` to correctly handle initial document state and bullet detection.
+- Updated Cypress configuration to disable terminal log piping to files.
+- Renamed list integration Cypress tests to follow the `.component.integration.cy.tsx` convention.
+
+### Fixed
+
+- Fixed indentation transfer logic in `ListIndentIntegration` tests for nested list structures.
+- Resolved incorrect padding calculations in list extensions where Level 0 and Level 1 were visually identical.
+
 ## [1.0.8] - 2026-05-08
+
+### Changed
+
+- Moved Tiptap dependencies to `peerDependencies` to resolve duplicate type issues in consumer projects.
+
+## [1.0.7] - 2026-05-08
 
 ### Added
 
@@ -15,40 +40,83 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Decoupled `BatchImageGalleryNodeView` from `BatchSegmentImagesExtension` to support custom NodeView injection.
-- Moved Tiptap dependencies to `peerDependencies` to resolve duplicate type issues in consumer projects.
 - Updated `BatchSegmentImagesOptions` to support both `'first'` and `'last'` positions for the `onAdd` callback.
 
 ### Removed
 
 - Internal `BatchImageGalleryNodeView.tsx` component (moved to consumer implementation).
 
-## [Unreleased]
+## [1.0.6] - 2026-05-07
 
-- Enabled `incremental` compilation in `tsconfig.json` for faster development cycles.
-- Prefixed unused parameters with `_` to satisfy strict linting rules.
-- Updated `ALL_EXTENSIONS` and `BASE_EXTENSIONS` to utilize `ImageResize` and `CustomLink` instead of standard defaults.
-- Refined ESLint configuration for consistent code styling and removed redundant folder naming rules.
+### Added
 
-### Fixed
+- Fully bundled Tiptap Core and React with subpath exports for consumer integration.
 
-- Resolved multiple TypeScript compilation errors related to `verbatimModuleSyntax` and type-only dependencies.
-- Fixed unused variable warnings in `DynamicBulletStyling` and `ListIndentIntegration` extensions.
+## [1.0.5] - 2026-05-07
 
-- Integrated Husky for Git hook management.
-- Configured Lint-staged for automated linting and formatting on pre-commit.
-- Implemented Commitlint to enforce Conventional Commits.
-- Added pre-push hook to run tests before pushing.
+### Added
+
+- Re-exported Tiptap React and Core under subpaths to simplify consumer imports.
+
+## [1.0.4] - 2026-05-07
 
 ### Changed
 
-- Enabled `vite-tsconfig-paths` for native TypeScript alias support in Vite.
-- Downgraded `lint-staged` to version 15 to maintain compatibility with Node.js v22.22.0.
+- Bundled Tiptap extensions within the library to resolve consumer build errors related to missing dependencies.
+
+## [1.0.3] - 2026-05-07
+
+### Changed
+
+- Updated internal dependencies and optimized build configuration.
+
+## [1.0.2] - 2026-05-07
+
+### Added
+
+- Implemented `ImageResize` and `CustomLink` extensions for the RichTextEditor.
+
+### Changed
+
+- Refactored type-safe imports for all RichTextEditor extensions.
+
+## [1.0.1] - 2026-05-07
+
+### Changed
+
+- Configured library build mode for package publication.
+- Exported internal components and utilities for consumer projects.
+
+## [1.0.0] - 2026-05-06
+
+### Added
+
+- Initial project setup with React, TypeScript, and Vite.
+- Implemented core design system with Vanilla CSS.
+- Integrated Husky, Lint-staged, and Commitlint for development workflow.
+- Implemented custom TipTap extensions for RichTextEditor.
+
+### Changed
+
+- Enabled `vite-tsconfig-paths` for native TypeScript alias support.
 - Updated `@tiptap` dependencies to v3.22.5.
+- Downgraded `lint-staged` to version 15 to maintain compatibility with Node.js v22.22.0.
+- Enabled `incremental` compilation in `tsconfig.json` for faster development cycles.
 - Refined ESLint and Prettier configuration for enhanced code quality.
 
 ### Fixed
 
+- Resolved multiple TypeScript compilation errors related to `verbatimModuleSyntax` and path alias issues.
+- Fixed unused variable warnings in `DynamicBulletStyling` and `ListIndentIntegration` extensions.
 - Resolved broken path aliases and missing imports in RichTextEditor extensions.
 
-[Unreleased]: https://github.com/lynqify/lynqify-ui/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/lynqify/lynqify-ui/compare/v1.0.8...HEAD
+[1.0.8]: https://github.com/lynqify/lynqify-ui/compare/v1.0.7...v1.0.8
+[1.0.7]: https://github.com/lynqify/lynqify-ui/compare/v1.0.6...v1.0.7
+[1.0.6]: https://github.com/lynqify/lynqify-ui/compare/v1.0.5...v1.0.6
+[1.0.5]: https://github.com/lynqify/lynqify-ui/compare/v1.0.4...v1.0.5
+[1.0.4]: https://github.com/lynqify/lynqify-ui/compare/v1.0.3...v1.0.4
+[1.0.3]: https://github.com/lynqify/lynqify-ui/compare/v1.0.2...v1.0.3
+[1.0.2]: https://github.com/lynqify/lynqify-ui/compare/v1.0.1...v1.0.2
+[1.0.1]: https://github.com/lynqify/lynqify-ui/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/lynqify/lynqify-ui/releases/tag/v1.0.0
