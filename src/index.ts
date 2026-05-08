@@ -47,11 +47,11 @@ export { ListIndentIntegration } from './components/RichTextEditor/Extension/lis
 export { FontSize } from './components/RichTextEditor/Extension/tiptap-extension-fontsize';
 export { LineHeight } from './components/RichTextEditor/Extension/tiptap-extension-lineheight';
 export { MentionStorage } from './components/RichTextEditor/Extension/mentionstorage.extension';
-export { BatchSegmentImagesExtension } from './components/RichTextEditor/Extension/batch-segment-images.extension';
+export { BatchSegmentImagesExtension } from './components/RichTextEditor/Extension/BatchSegmentImages/batch-segment-images.extension';
 export { ImageResize } from './components/RichTextEditor/Extension/Image/ImageResize';
 export type { ResizeLimits } from './components/RichTextEditor/Extension/Image/ImageResize';
 export type {
   BatchImage,
   BatchSegmentImagesOptions,
   BatchImageGalleryProps,
-} from './components/RichTextEditor/Extension/batch-segment-images.types';
+} from './components/RichTextEditor/Extension/BatchSegmentImages/batch-segment-images.types';
