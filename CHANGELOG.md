@@ -9,9 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Added `test:e2e` and `test:components` scripts to `package.json` for running Cypress tests in Chrome.
+- Added `test:integration:e2e` and `test:integration:component` scripts to `package.json` for running Cypress tests in Chrome.
 - Implemented comprehensive integration tests for list indentation and dynamic styling (Vitest & Cypress).
 - Added comprehensive unit and integration tests for `ImageResize` extension (Vitest & Cypress).
+- Added unit tests for `Indent` extension covering commands, tab handlers, and backspace handlers.
 
 ### Changed
 
@@ -19,12 +20,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Refactored `DynamicBulletStyling` to correctly handle initial document state and bullet detection.
 - Updated Cypress configuration to disable terminal log piping to files.
 - Renamed list integration Cypress tests to follow the `.component.integration.cy.tsx` convention.
+- Moved `BatchSegmentImages` extension and types to a dedicated subdirectory `BatchSegmentImages/`.
+- Cleaned up comments and references to feature requirements in `ListIndentIntegration` extension.
 
 ### Fixed
 
 - Fixed indentation transfer logic in `ListIndentIntegration` tests for nested list structures.
 - Resolved incorrect padding calculations in list extensions where Level 0 and Level 1 were visually identical.
 - Fixed `parseHTML` and `renderHTML` in `ImageResize` extension to correctly handle `containerStyle` and maintain attributes.
+- Fixed `Shift+Tab` handler test in `Indent` extension to mock `TextSelection.near` correctly.
 
 ## [1.0.8] - 2026-05-08
 
