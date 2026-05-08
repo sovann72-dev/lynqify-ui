@@ -50,6 +50,28 @@ export const ImageResize = Image.extend<ImageResizeOptions>({
     };
   },
 
+  parseHTML() {
+    return [
+      {
+        tag: 'div[containerstyle]',
+        getAttrs: (element) => {
+          const img = (element as HTMLElement).querySelector('img');
+          if (!img) return false;
+          return {
+            src: img.getAttribute('src'),
+            alt: img.getAttribute('alt'),
+            title: img.getAttribute('title'),
+            width: img.getAttribute('width'),
+            containerStyle: (element as HTMLElement).getAttribute('containerstyle'),
+          };
+        },
+      },
+      {
+        tag: 'img[src]',
+      },
+    ];
+  },
+
   renderHTML({ HTMLAttributes }) {
     const imgAttrs: Record<string, any> = { ...HTMLAttributes };
 
@@ -101,8 +123,8 @@ export const ImageResize = Image.extend<ImageResizeOptions>({
             : `${element.style.cssText}`;
         },
         renderHTML: (attributes) => {
-          if (!attributes.width) return {};
-          return { width: attributes.width };
+          if (!attributes.containerStyle) return {};
+          return { containerStyle: attributes.containerStyle };
         },
       },
       wrapperStyle: {
