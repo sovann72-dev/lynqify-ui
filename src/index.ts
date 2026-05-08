@@ -1,5 +1,9 @@
 export * from './components/RichTextEditor/Extension/extensions';
 export { Editor, type EditorEvents, useEditor, EditorContent } from '@tiptap/react';
+export { type JSONContent } from '@tiptap/core';
+export * from '@tiptap/pm/model';
+export * from '@tiptap/pm/view';
+export * from '@tiptap/pm/state';
 
 // Tiptap Extensions
 export { default as Bold } from '@tiptap/extension-bold';
@@ -49,4 +53,5 @@ export type { ResizeLimits } from './components/RichTextEditor/Extension/Image/I
 export type {
   BatchImage,
   BatchSegmentImagesOptions,
+  BatchImageGalleryProps,
 } from './components/RichTextEditor/Extension/batch-segment-images.types';

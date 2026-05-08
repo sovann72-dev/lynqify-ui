@@ -2,8 +2,11 @@ import * as React from 'react';
 import { type CommandProps, Node } from '@tiptap/core';
 import { NodeSelection, Plugin, TextSelection } from '@tiptap/pm/state';
 import { createRoot } from 'react-dom/client';
-import BatchImageGalleryNodeView from '../../NoteEditor/BatchImageGalleryNodeView';
-import type { BatchImage, BatchSegmentImagesOptions } from './batch-segment-images.types';
+import type {
+  BatchImage,
+  BatchSegmentImagesOptions,
+  BatchImageGalleryProps,
+} from './batch-segment-images.types';
 
 export type { BatchImage, BatchSegmentImagesOptions };
 
@@ -45,6 +48,7 @@ export const BatchSegmentImagesExtension = Node.create<BatchSegmentImagesOptions
       onAdd: undefined,
       onRemove: undefined,
       onImageClick: undefined,
+      nodeView: undefined as React.ComponentType<BatchImageGalleryProps> | undefined,
       initialImageRegistry: undefined as unknown as Map<string, BatchImage[]> | undefined,
     };
   },
@@ -359,7 +363,14 @@ export const BatchSegmentImagesExtension = Node.create<BatchSegmentImagesOptions
         });
         // assigned during render so update() always gets the current setter
         triggerUpdate = setState;
-        return React.createElement(BatchImageGalleryNodeView, {
+
+        const NodeView = options.nodeView;
+
+        if (!NodeView) {
+          return null;
+        }
+
+        return React.createElement(NodeView, {
           batchId: state.batchId,
           images: state.images,
           maxImageAmount: options.maxImageAmount,
