@@ -1,6 +1,6 @@
 import Image from '@tiptap/extension-image';
 
-/** Image extension that persist `id` prop. */
+/** @deprecated */
 export const CustomImage = Image.extend({
   addAttributes() {
     return {
