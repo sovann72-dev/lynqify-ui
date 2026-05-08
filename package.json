@@ -36,8 +36,10 @@
     "test": "vite test",
     "vitest": "vitest",
     "cy:open": "cypress open",
-    "test:e2e": "cypress run --browser chrome --component --spec 'src/**/*.e2e.integration.cy.tsx'",
-    "test:components": "cypress run --browser chrome --component --spec 'src/**/*.component.integration.cy.tsx'",
+    "test:all": "yarn vitest run && yarn test:integration:all",
+    "test:integration:all": "cypress run --browser chrome --component --spec 'src/**/*.integration.cy.tsx'",
+    "test:integration:e2e": "cypress run --browser chrome --component --spec 'src/**/*.e2e.integration.cy.tsx'",
+    "test:integration:component": "cypress run --browser chrome --component --spec 'src/**/*.component.integration.cy.tsx'",
     "analyze": "source-map-explorer 'build/static/js/*.js'",
     "build:analyze": "ANALYZE=true vite build",
     "prepare": "husky"

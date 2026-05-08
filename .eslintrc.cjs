@@ -19,7 +19,6 @@ module.exports = {
     'plugin:react/recommended',
     'plugin:@typescript-eslint/recommended',
     'plugin:prettier/recommended',
-    'plugin:tailwindcss/recommended',
     'plugin:import/errors',
     'plugin:import/warnings',
     'plugin:import/typescript',
@@ -47,7 +46,6 @@ module.exports = {
     'import/no-cycle': 'error',
     'linebreak-style': ['off', 'unix'],
     'react/prop-types': 'off',
-    'tailwindcss/no-custom-classname': 'off',
     'import/order': [
       'error',
       {
