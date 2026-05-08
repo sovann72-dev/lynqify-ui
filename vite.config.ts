@@ -1,3 +1,4 @@
+/// <reference types="vitest" />
 import { resolve } from 'path';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
@@ -39,6 +40,7 @@ export default defineConfig({
       },
     },
   },
+  // @ts-ignore
   test: {
     environment: 'jsdom',
     globals: true,
