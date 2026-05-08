@@ -95,5 +95,19 @@ module.exports = {
       files: ['**/*.ts', '**/*.tsx'],
       parser: '@typescript-eslint/parser',
     },
+    {
+      files: ['**/__tests__/**/*', 'tests/**/*'],
+      rules: {
+        'check-file/filename-naming-convention': [
+          'error',
+          {
+            '**/*': '+([a-z0-9-]).@(test|component.integration.cy|e2e.integration.cy)',
+          },
+          {
+            ignoreMiddleExtensions: false,
+          },
+        ],
+      },
+    },
   ],
 };

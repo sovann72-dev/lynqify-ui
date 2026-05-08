@@ -36,6 +36,8 @@
     "test": "vite test",
     "vitest": "vitest",
     "cy:open": "cypress open",
+    "test:e2e": "cypress run --browser chrome --component --spec 'src/**/*.e2e.integration.cy.tsx'",
+    "test:components": "cypress run --browser chrome --component --spec 'src/**/*.component.integration.cy.tsx'",
     "analyze": "source-map-explorer 'build/static/js/*.js'",
     "build:analyze": "ANALYZE=true vite build",
     "prepare": "husky"
@@ -167,10 +169,7 @@
     "zod": "^3.22.4"
   },
   "peerDependencies": {
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
     "@tiptap/core": "^3.22.5",
-    "@tiptap/react": "^3.22.5",
     "@tiptap/extension-bold": "^3.22.5",
     "@tiptap/extension-color": "^3.22.5",
     "@tiptap/extension-document": "^3.22.5",
@@ -191,8 +190,11 @@
     "@tiptap/extension-underline": "^3.22.5",
     "@tiptap/extensions": "^3.22.5",
     "@tiptap/pm": "^3.22.5",
+    "@tiptap/react": "^3.22.5",
     "@tiptap/starter-kit": "^3.22.5",
-    "@tiptap/suggestion": "^3.22.5"
+    "@tiptap/suggestion": "^3.22.5",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
   },
   "devDependencies": {
     "@babel/plugin-proposal-class-properties": "^7.18.6",
@@ -200,6 +202,8 @@
     "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
     "@commitlint/cli": "^20.5.3",
     "@commitlint/config-conventional": "^20.5.3",
+    "@cypress/react": "^9.0.2",
+    "@cypress/vite-dev-server": "^7.3.1",
     "@eslint/js": "^9.5.0",
     "@faker-js/faker": "^9.6.0",
     "@nabla/vite-plugin-eslint": "^2.0.5",
@@ -246,6 +250,7 @@
     "autoprefixer": "^10.4.19",
     "babel-plugin-module-resolver": "^5.0.0",
     "cypress": "^14.2.0",
+    "cypress-terminal-report": "^7.3.3",
     "eslint": "8",
     "eslint-config-prettier": "^9.1.0",
     "eslint-import-resolver-typescript": "^3.6.1",
@@ -260,6 +265,7 @@
     "eslint-plugin-tailwindcss": "^3.15.1",
     "eslint-plugin-testing-library": "^6.2.2",
     "husky": "^9.1.7",
+    "jsdom": "^29.1.1",
     "lint-staged": "^15.2.0",
     "prettier": "^3.3.3",
     "prettier-plugin-tailwindcss": "^0.6.6",
