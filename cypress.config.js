@@ -7,7 +7,7 @@ export default defineConfig({
       framework: 'react',
       bundler: 'vite',
     },
-    specPattern: 'src/**/*.integration.cy.{js,jsx,ts,tsx}',
+    specPattern: 'src/**/*.component.integration.cy.{js,jsx,ts,tsx}',
     indexHtmlFile: 'cypress/support/component-index.html',
     setupNodeEvents(on, config) {
       installLogsPrinter(on, {
@@ -15,5 +15,15 @@ export default defineConfig({
       });
       return config;
     },
+  },
+  e2e: {
+    specPattern: 'src/**/*.e2e.integration.cy.{js,jsx,ts,tsx}',
+    setupNodeEvents(on, config) {
+      installLogsPrinter(on, {
+        printLogsToConsole: 'always',
+      });
+      return config;
+    },
+    supportFile: false,
   },
 });
