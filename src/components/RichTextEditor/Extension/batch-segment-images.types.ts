@@ -25,7 +25,7 @@ export interface BatchSegmentImagesOptions {
   height?: number;
   nodeView?: React.ComponentType<BatchImageGalleryProps>;
   onAdd?: (params: {
-    position: 'last';
+    position: 'first' | 'last';
     batchId: string;
     currentImages: BatchImage[];
     getPos: () => number | undefined;

@@ -5,24 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.0.8] - 2026-05-08
 
 ### Added
 
-- New `ImageResize` extension for Tiptap with interactive resizing handles and layout controls.
-- `CustomLink` extension for enhanced link handling and attribute management.
-- Re-exported core Tiptap hooks and components (`Editor`, `useEditor`, `EditorContent`) from the library root.
 - Exported `BatchImageGalleryProps` interface.
 - Exported `JSONContent` and ProseMirror core libraries (`@tiptap/pm/model`, `@tiptap/pm/view`, `@tiptap/pm/state`) for consumer integration.
 
 ### Changed
 
-- Refactored various extensions to use `type` imports for better TypeScript compliance and build performance.
 - Decoupled `BatchImageGalleryNodeView` from `BatchSegmentImagesExtension` to support custom NodeView injection.
+- Moved Tiptap dependencies to `peerDependencies` to resolve duplicate type issues in consumer projects.
+- Updated `BatchSegmentImagesOptions` to support both `'first'` and `'last'` positions for the `onAdd` callback.
 
 ### Removed
 
 - Internal `BatchImageGalleryNodeView.tsx` component (moved to consumer implementation).
+
+## [Unreleased]
+
 - Enabled `incremental` compilation in `tsconfig.json` for faster development cycles.
 - Prefixed unused parameters with `_` to satisfy strict linting rules.
 - Updated `ALL_EXTENSIONS` and `BASE_EXTENSIONS` to utilize `ImageResize` and `CustomLink` instead of standard defaults.
