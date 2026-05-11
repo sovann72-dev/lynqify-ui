@@ -6,6 +6,11 @@ export default defineConfig({
     devServer: {
       framework: 'react',
       bundler: 'vite',
+      viteConfig: {
+        build: {
+          lib: false,
+        },
+      },
     },
     specPattern: 'src/**/*.component.integration.cy.{js,jsx,ts,tsx}',
     indexHtmlFile: 'cypress/support/component-index.html',
