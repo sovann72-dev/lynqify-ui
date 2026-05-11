@@ -22,6 +22,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Reverted drop line indicator to use a zero-height widget decoration to prevent layout shifts and flickering.
 - Fixed blur reset by updating the `currentNode` reference in the `update` method of NodeView.
+- Fixed a `RangeError` in Video extension's `loadedmetadata` listener by adding safety checks for valid node position.
+- Fixed Video extension drag handle not working in reality by explicitly setting `draggable = true` on the handle element.
+- Resolved TypeScript errors in Video extension by casting `EventTarget` to `Element` instead of `Node`.
+- Fixed stale tests in `video.component.integration.cy.tsx` to align with new drag handle behavior and aspect-ratio styling.
 
 - Isolated and architected an independent "Preview App" in `src/preview/` for manual extension verification.
 - Developed a premium preview UI with a comprehensive toolbar (Bold, Italic, Headings, Lists, Tables, Indentation, Media).
