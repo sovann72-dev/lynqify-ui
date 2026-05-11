@@ -1,6 +1,6 @@
 ---
-trigger: always_on
-description: when working on integration testing
+trigger: model_decision
+description: after user's request and before you making the response
 ---
 
 loop:

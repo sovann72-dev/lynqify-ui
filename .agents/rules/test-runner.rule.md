@@ -1,6 +1,6 @@
 ---
 trigger: model_decision
-description: when working with testing
+description: before and after enhancing the test files
 ---
 
 - run the produced test files. cmd: `yarn test:all`

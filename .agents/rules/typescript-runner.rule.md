@@ -1,5 +1,6 @@
 ---
-trigger: always_on
+trigger: model_decision
+description: after user's request and before you making the response
 ---
 
 loop:
