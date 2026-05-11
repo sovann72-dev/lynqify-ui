@@ -1,6 +1,6 @@
 {
   "name": "@sovann72-dev/lynqify-ui",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "module": "dist/lynqify-ui.js",
   "types": "dist/index.d.ts",
   "exports": {
