@@ -217,10 +217,9 @@ describe('List Extensions Integration', () => {
         }
       });
 
-      // It should NOT have data-style because it's inside an orderedList?
-      // Wait, DynamicBulletStyling checks if ANY ancestor is bulletList.
-      // In this case, bulletList IS an ancestor.
-      expect(orderedItemAttrs['data-style']).toBe('line-height: inherit');
+      // It should NOT have data-style because its direct parent is an orderedList.
+      // DynamicBulletStyling should only apply to items directly inside a bulletList.
+      expect(orderedItemAttrs['data-style']).toBe(null);
     });
   });
 

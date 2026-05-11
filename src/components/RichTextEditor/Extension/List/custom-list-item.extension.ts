@@ -61,6 +61,8 @@ export const CustomOrderedList = OrderedList.extend({
 });
 
 export const CustomListItem = ListItem.extend({
+  content: 'block+',
+
   addAttributes() {
     return {
       ...this.parent?.(),

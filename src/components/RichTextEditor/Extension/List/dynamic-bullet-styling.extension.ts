@@ -35,16 +35,10 @@ export const DynamicBulletStyling = Extension.create({
 
           newState.doc.descendants((node, pos) => {
             if (node.type.name === 'listItem') {
-              let isInsideBulletList = false;
+              // Check direct parent for bulletList
               const $pos = newState.doc.resolve(pos);
-
-              // Check ancestors for bulletList
-              for (let depth = $pos.depth; depth >= 0; depth--) {
-                if ($pos.node(depth).type.name === 'bulletList') {
-                  isInsideBulletList = true;
-                  break;
-                }
-              }
+              const parent = $pos.node($pos.depth);
+              const isInsideBulletList = parent.type.name === 'bulletList';
 
               const targetStyle = isInsideBulletList ? 'line-height: inherit' : null;
 
