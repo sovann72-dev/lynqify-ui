@@ -206,4 +206,39 @@ describe('Video Extension Integration Tests', () => {
     // Should NOT have the dragging class anymore
     cy.get('.video-container').should('not.have.class', 'dragging');
   });
+
+  it('should set a custom drag image during dragstart', () => {
+    const content = '<video src="video.mp4"></video>';
+    cy.mount(<VideoTestBench initialContent={content} />);
+
+    cy.get('.video-container').then(($el) => {
+      const el = $el[0];
+      const dataTransfer = {
+        setDragImage: cy.stub().as('setDragImage'),
+        setData: cy.stub(),
+        effectAllowed: 'all',
+      };
+
+      const event = new DragEvent('dragstart', {
+        bubbles: false,
+        cancelable: true,
+      });
+
+      // Object.defineProperty is needed because dataTransfer is read-only on DragEvent
+      Object.defineProperty(event, 'dataTransfer', {
+        value: dataTransfer,
+      });
+
+      el.dispatchEvent(event);
+
+      cy.get('@setDragImage').should('have.been.called');
+
+      // The first argument should be an element (the clone)
+      cy.get('@setDragImage').then((stub: any) => {
+        const dragImage = stub.getCall(0).args[0];
+        expect(dragImage).to.be.an.instanceOf(HTMLElement);
+        expect(dragImage.style.transform).to.contain('scale(0.5)');
+      });
+    });
+  });
 });
