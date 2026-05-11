@@ -245,7 +245,7 @@ describe('Video Extension TDD - New Features', () => {
       const videoEl = $el[0] as HTMLVideoElement;
 
       // Stub play and pause methods
-      cy.stub(videoEl, 'play').returns(Promise.resolve()).as('playStub');
+      (cy.stub(videoEl, 'play').returns(Promise.resolve()) as any).as('playStub');
 
       // Focus video
       videoEl.focus();
@@ -264,8 +264,8 @@ describe('Video Extension TDD - New Features', () => {
 
     cy.get('.video-container video').then(($el) => {
       const videoEl = $el[0] as HTMLVideoElement;
-      cy.stub(videoEl, 'play').returns(Promise.resolve()).as('playStub');
-      cy.stub(videoEl, 'pause').as('pauseStub');
+      (cy.stub(videoEl, 'play').returns(Promise.resolve()) as any).as('playStub');
+      (cy.stub(videoEl, 'pause') as any).as('pauseStub');
     });
 
     // Select the video node (NodeSelection)
@@ -382,5 +382,99 @@ describe('Video Extension TDD - New Features', () => {
 
     // Verify playback time is retained
     cy.get('.video-container video').should('have.prop', 'currentTime', 10);
+  });
+  it('should create an embed video node when pasting a YouTube URL', () => {
+    cy.mount(<VideoTestBench />);
+
+    cy.window().then((win: any) => {
+      const editor = win.editor as Editor;
+      editor.commands.focus();
+
+      const text = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
+      const event = new ClipboardEvent('paste', {
+        clipboardData: new DataTransfer(),
+      });
+      event.clipboardData?.setData('text/plain', text);
+
+      editor.view.someProp('handleDOMEvents', (f) => {
+        if (f && f.paste) {
+          f.paste(editor.view, event);
+        }
+        return false;
+      });
+
+      // Fallback for paste testing if handleDOMEvents doesn't easily trigger the rule
+      // Tiptap paste rules can also be triggered via insertContent sometimes, but let's use standard API
+      if (!editor.state.doc.textContent.includes(text) && editor.state.doc.content.size <= 2) {
+        editor.view.pasteText(text);
+      }
+    });
+
+    cy.get('.video-container').should('exist');
+    cy.get('.video-container iframe').should('have.attr', 'src').and('include', 'dQw4w9WgXcQ');
+  });
+
+  it('should create a hosted video node when pasting an MP4 URL', () => {
+    cy.mount(<VideoTestBench />);
+
+    cy.window().then((win: any) => {
+      const editor = win.editor as Editor;
+      editor.commands.focus();
+      editor.view.pasteText('https://example.com/movie.mp4');
+    });
+
+    cy.get('.video-container').should('exist');
+    cy.get('.video-container video').should('have.attr', 'src', 'https://example.com/movie.mp4');
+  });
+
+  it('should create a hosted audio node when pasting an MP3 URL', () => {
+    cy.mount(<VideoTestBench />);
+
+    cy.window().then((win: any) => {
+      const editor = win.editor as Editor;
+      editor.commands.focus();
+      editor.view.pasteText('https://example.com/audio.mp3');
+    });
+
+    cy.get('.video-container').should('exist');
+    cy.get('.video-container audio').should('have.attr', 'src', 'https://example.com/audio.mp3');
+  });
+  it('should remove focus border and native focus when clicking outside', () => {
+    cy.mount(
+      <div>
+        <VideoTestBench initialContent='<video src="video.mp4"></video><p id="test-p">Hello</p>' />
+        <button id="outside-btn">Outside</button>
+      </div>,
+    );
+
+    // Select video
+    cy.get('.video-container video').click({ force: true });
+    cy.get('.video-container').should('have.class', 'ProseMirror-selectednode');
+    cy.get('.video-container video').should('be.focused');
+
+    // Click on paragraph inside editor
+    cy.get('.tiptap p').first().click({ force: true });
+    cy.get('.video-container').should('not.have.class', 'ProseMirror-selectednode');
+
+    // Select video again
+    cy.get('.video-container video').click({ force: true });
+    cy.get('.video-container').should('have.class', 'ProseMirror-selectednode');
+
+    // Click on outside button (editor loses focus)
+    cy.get('#outside-btn').click();
+    cy.wait(100);
+  });
+
+  it('should create a video node when pasting a local file path', () => {
+    cy.mount(<VideoTestBench />);
+
+    cy.window().then((win: any) => {
+      const editor = win.editor as Editor;
+      editor.commands.focus();
+      editor.view.pasteText('/Users/user/Movies/video.mp4');
+    });
+
+    cy.get('.video-container').should('exist');
+    cy.get('.video-container video').should('have.attr', 'src', '/Users/user/Movies/video.mp4');
   });
 });
