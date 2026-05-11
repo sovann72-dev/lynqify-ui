@@ -260,7 +260,12 @@ export const Video = Node.create<VideoExtensionOptions>({
                   const blockNode = $pos.node(depth);
                   targetPos = pos.pos - blockStart > blockNode.nodeSize / 2 ? blockEnd : blockStart;
                 }
-                view.dispatch(view.state.tr.setMeta(key, targetPos));
+
+                // Only dispatch if the position has actually changed to avoid jank
+                const pluginState = key.getState(view.state);
+                if (pluginState?.pos !== targetPos) {
+                  view.dispatch(view.state.tr.setMeta(key, targetPos));
+                }
               }
               return false;
             },

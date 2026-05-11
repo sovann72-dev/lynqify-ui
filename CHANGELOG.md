@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Optimized `dragover` plugin in `Video` extension to avoid redundant transaction dispatches when the drop position hasn't changed.
+- Fixed `stopEvent` in `VideoNodeView` to allow drag events to bubble up to ProseMirror, enabling auto-scrolling and drop indicators.
+
 ## [1.0.14] - 2026-05-11
 
 ### Added

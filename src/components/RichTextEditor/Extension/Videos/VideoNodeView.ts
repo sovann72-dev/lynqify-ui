@@ -387,7 +387,8 @@ export class VideoNodeView implements NodeView {
   stopEvent(event: Event): boolean {
     if (this.media.contains(event.target as Node)) {
       const type = event.type;
-      if (type.startsWith('drag') || type === 'click' || type === 'keydown') return true;
+      // Allow drag events to bubble up to ProseMirror so auto-scrolling and drop indicators work correctly
+      if (type === 'click' || type === 'keydown') return true;
     }
     return false;
   }
