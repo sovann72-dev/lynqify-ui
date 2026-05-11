@@ -9,6 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Added resolution detection for video nodes (`videoWidth`, `videoHeight`) in `Video` extension.
+- Implemented a custom drag ghost scaled to 25% of the original element size.
+- Added Space key handling for play/pause toggling on focused video elements.
+- Added automatic scroll into view when a video node is selected.
+- Implemented playback time retention across drag-and-drop operations.
+- Added a dedicated drag handle to video nodes to separate dragging from playback interaction.
+
+### Fixed
+
+- Reverted drop line indicator to use a zero-height widget decoration to prevent layout shifts and flickering.
+- Fixed blur reset by updating the `currentNode` reference in the `update` method of NodeView.
+
 - Isolated and architected an independent "Preview App" in `src/preview/` for manual extension verification.
 - Developed a premium preview UI with a comprehensive toolbar (Bold, Italic, Headings, Lists, Tables, Indentation, Media).
 - Integrated `vitest` for architecture testing with 9 core rules enforcing project isolation (Preview, Cypress, components vs tiptap).
