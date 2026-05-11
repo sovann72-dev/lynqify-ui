@@ -376,6 +376,9 @@ export class VideoNodeView implements NodeView {
     this.container.classList.add('ProseMirror-selectednode');
     this.syncStyles(this.node.attrs);
     this.container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (this.media instanceof HTMLElement) {
+      this.media.focus();
+    }
   }
 
   deselectNode() {

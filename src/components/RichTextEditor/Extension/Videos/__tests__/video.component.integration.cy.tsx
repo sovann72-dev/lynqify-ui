@@ -171,8 +171,8 @@ describe('Video Extension Integration Tests', () => {
     // Check if it's selected (ProseMirror-selectednode class on the container)
     cy.get('.video-container').should('have.class', 'ProseMirror-selectednode');
 
-    // Press Backspace on the focused editor
-    cy.focused().type('{backspace}');
+    // Press Backspace on the editor
+    cy.get('.tiptap-preview').find('[contenteditable="true"]').type('{backspace}');
 
     // Video should be gone
     cy.get('video').should('not.exist');
