@@ -49,42 +49,42 @@ describe('Architecture — React library layer rules', () => {
     await rule.check({ allowEmptyTests: true });
   });
 
-  // ── Layer Dependency Rules (Placeholder/Future Proofing) ──────────────────
-  // TODO: enable when src/hooks/ exists
-  // it('hooks/ must not depend on components/', async () => {
-  //   const rule = projectFiles()
-  //     .inFolder('src/hooks/**')
-  //     .shouldNot()
-  //     .dependOnFiles()
-  //     .inFolder('src/components/**');
-  //   await rule.check({ allowEmptyTests: true });
-  // });
+  // ── Layer Dependency Rules ───────────────────────────────────────────────
+  it('hooks/ must not depend on components/', async () => {
+    const rule = projectFiles()
+      .inFolder('src/hooks/**')
+      .shouldNot()
+      .dependOnFiles()
+      .inFolder('src/components/**');
+    await rule.check({ allowEmptyTests: true });
+  });
 
-  // TODO: enable when src/utils/ exists
-  // it('utils/ must not depend on components/ or hooks/', async () => {
-  //   const rule = projectFiles()
-  //     .inFolder('src/utils/**')
-  //     .shouldNot()
-  //     .dependOnFiles()
-  //     .inFolder('src/components/**')
-  //     .or()
-  //     .inFolder('src/hooks/**');
-  //   await rule.check({ allowEmptyTests: true });
-  // });
+  it('utils/ must not depend on components/ or hooks/', async () => {
+    const rule = projectFiles()
+      .inFolder('src/utils/**')
+      .shouldNot()
+      .dependOnFiles()
+      .inFolder('src/{components,hooks}/**');
+    await rule.check({ allowEmptyTests: true });
+  });
 
-  // TODO: enable when src/types/ exists
-  // it('types/ must not depend on runtime layers', async () => {
-  //   const rule = projectFiles()
-  //     .inFolder('src/types/**')
-  //     .shouldNot()
-  //     .dependOnFiles()
-  //     .inFolder('src/components/**')
-  //     .or()
-  //     .inFolder('src/hooks/**')
-  //     .or()
-  //     .inFolder('src/utils/**');
-  //   await rule.check({ allowEmptyTests: true });
-  // });
+  it('types/ must not depend on runtime layers', async () => {
+    const rule = projectFiles()
+      .inFolder('src/types/**')
+      .shouldNot()
+      .dependOnFiles()
+      .inFolder('src/{components,hooks,utils,constants}/**');
+    await rule.check({ allowEmptyTests: true });
+  });
+
+  it('constants/ must not depend on components/, hooks/, or utils/', async () => {
+    const rule = projectFiles()
+      .inFolder('src/constants/**')
+      .shouldNot()
+      .dependOnFiles()
+      .inFolder('src/{components,hooks,utils}/**');
+    await rule.check({ allowEmptyTests: true });
+  });
 
   // ── Rule 4: Preview app isolation ────────────────────────────────────────
   it('src/components and src/tiptap must not depend on src/preview', async () => {
