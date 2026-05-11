@@ -20,6 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Implemented responsive containerization with intrinsic aspect-ratio support.
 - Improved `updateVideo` command to automatically manage node selection and editor focus.
 - Added comprehensive integration tests for the `Video` extension.
+- Exported `VideoAttributes` and `SubtitleTrack` from the main entry point to support consumer type-safety.
+- Implemented visual feedback (shrink effect) and smooth transitions during drag-and-drop for the `Video` extension.
 
 ### Changed
 
