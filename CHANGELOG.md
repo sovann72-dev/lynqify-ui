@@ -18,7 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Refactored project configuration (Vite, TSConfig) to support decoupled library, preview, and test environments.
 - Renamed architecture tests to follow `.test.ts` naming convention.
-- Simplified root `index.html` to serve as the entry point for the Preview application.
+- Isolated and architected an independent "Preview App" in `src/preview/` with its own `index.html`.
 
 ## [1.0.11] - 2026-05-11
 
