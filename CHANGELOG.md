@@ -9,19 +9,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Added `test:integration:e2e` and `test:integration:component` scripts to `package.json` for running Cypress tests in Chrome.
-- Implemented comprehensive integration tests for list indentation and dynamic styling (Vitest & Cypress).
-- Added comprehensive unit and integration tests for `ImageResize` extension (Vitest & Cypress).
-- Added unit tests for `Indent` extension covering commands, tab handlers, and backspace handlers.
+- Implemented visual feedback (shrink effect) and smooth transitions during drag-and-drop for the `Video` extension.
+- Added integration test for drag-and-drop shrink behavior.
+
+## [1.0.10] - 2026-05-11
+
+### Added
+
+- Exported `VideoAttributes` and `SubtitleTrack` from the main entry point to support consumer type-safety.
+- Implemented subtitle and track support for Video and Audio nodes.
+- Integrated keyboard shortcuts (Backspace/Delete) for reliable media node deletion.
+- Added comprehensive integration tests for the `Video` extension.
+
+### Changed
+
+- Updated dts build configuration to disable type bundling for better consumer compatibility.
+
+## [1.0.9] - 2026-05-11
+
+### Added
+
 - Implemented `Video` extension for Tiptap supporting native video, audio, and iframe embeds.
 - Added type-safe interfaces for `VideoAttributes`, `SubtitleTrack`, and `VideoExtensionOptions`.
-- Added support for HTML5 tracks/subtitles in Video and Audio nodes.
-- Integrated keyboard shortcuts (Backspace/Delete) for reliable media node deletion.
 - Implemented responsive containerization with intrinsic aspect-ratio support.
 - Improved `updateVideo` command to automatically manage node selection and editor focus.
-- Added comprehensive integration tests for the `Video` extension.
-- Exported `VideoAttributes` and `SubtitleTrack` from the main entry point to support consumer type-safety.
-- Implemented visual feedback (shrink effect) and smooth transitions during drag-and-drop for the `Video` extension.
+- Added unit tests for `Indent` extension covering commands, tab handlers, and backspace handlers.
+- Added comprehensive unit and integration tests for `ImageResize` extension (Vitest & Cypress).
+- Implemented comprehensive integration tests for list indentation and dynamic styling (Vitest & Cypress).
+- Added `test:integration:e2e` and `test:integration:component` scripts to `package.json`.
 
 ### Changed
 
@@ -125,7 +140,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed unused variable warnings in `DynamicBulletStyling` and `ListIndentIntegration` extensions.
 - Resolved broken path aliases and missing imports in RichTextEditor extensions.
 
-[Unreleased]: https://github.com/lynqify/lynqify-ui/compare/v1.0.8...HEAD
+[Unreleased]: https://github.com/lynqify/lynqify-ui/compare/v1.0.10...HEAD
+[1.0.10]: https://github.com/lynqify/lynqify-ui/compare/v1.0.9...v1.0.10
+[1.0.9]: https://github.com/lynqify/lynqify-ui/compare/v1.0.8...v1.0.9
 [1.0.8]: https://github.com/lynqify/lynqify-ui/compare/v1.0.7...v1.0.8
 [1.0.7]: https://github.com/lynqify/lynqify-ui/compare/v1.0.6...v1.0.7
 [1.0.6]: https://github.com/lynqify/lynqify-ui/compare/v1.0.5...v1.0.6
