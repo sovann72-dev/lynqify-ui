@@ -264,4 +264,43 @@ describe('Video Extension TDD - New Features', () => {
 
     cy.get('@scrollStub').should('be.called');
   });
+
+  it('should not trigger drag when dragging on the video element', () => {
+    const content = '<video src="video.mp4"></video>';
+    cy.mount(<VideoTestBench initialContent={content} />);
+
+    cy.get('.video-container video').then(($el) => {
+      const el = $el[0];
+      const event = new DragEvent('dragstart', {
+        bubbles: true,
+        cancelable: true,
+      });
+
+      el.dispatchEvent(event);
+
+      // Verify container does not have dragging class
+      cy.get('.video-container').should('not.have.class', 'dragging');
+    });
+  });
+
+  it('should trigger drag when dragging on the drag handle', () => {
+    const content = '<video src="video.mp4"></video>';
+    cy.mount(<VideoTestBench initialContent={content} />);
+
+    // Select video to make drag handle visible
+    cy.get('.video-container video').click({ force: true });
+
+    cy.get('.video-drag-handle').then(($el) => {
+      const el = $el[0];
+      const event = new DragEvent('dragstart', {
+        bubbles: true,
+        cancelable: true,
+      });
+
+      el.dispatchEvent(event);
+
+      // Verify container has dragging class
+      cy.get('.video-container').should('have.class', 'dragging');
+    });
+  });
 });
