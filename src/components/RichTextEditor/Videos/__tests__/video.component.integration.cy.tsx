@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { Editor } from '@tiptap/core';
 import Document from '@tiptap/extension-document';
+import Paragraph from '@tiptap/extension-paragraph';
 import Text from '@tiptap/extension-text';
 import { NodeSelection } from '@tiptap/pm/state';
 import { EditorContent } from '@tiptap/react';
@@ -11,7 +12,7 @@ const VideoTestBench = ({ initialContent = '' }: { initialContent?: string }) =>
 
   React.useEffect(() => {
     const instance = new Editor({
-      extensions: [Document, Text, Video],
+      extensions: [Document, Paragraph, Text, Video],
       content: initialContent,
     });
 
@@ -84,10 +85,9 @@ describe('Video Extension Integration Tests', () => {
     const content = '<video src="video.mp4" autoplay loop muted controls="false"></video>';
     cy.mount(<VideoTestBench initialContent={content} />);
 
-    cy.get('video')
-      .should('have.attr', 'autoplay')
-      .and('have.attr', 'loop')
-      .and('have.attr', 'muted');
+    cy.get('video').should('have.attr', 'autoplay');
+    cy.get('video').should('have.attr', 'loop');
+    cy.get('video').should('have.attr', 'muted');
   });
 
   it('should render an audio tag when mediaType is audio', () => {
@@ -118,7 +118,7 @@ describe('Video Extension Integration Tests', () => {
 
     cy.get('.video-container')
       .should('have.attr', 'style')
-      .and('contain', 'max-width: 600')
+      .and('contain', 'max-width: 600px')
       .and('contain', 'margin: 0px 0px 0px auto');
   });
 
@@ -142,6 +142,51 @@ describe('Video Extension Integration Tests', () => {
     cy.get('.video-container video').click({ force: true });
     cy.get('[data-testid="update-video"]').click();
 
-    cy.get('.video-container video').should('have.attr', 'autoplay').and('have.attr', 'muted');
+    cy.get('.video-container video').should('have.attr', 'autoplay');
+    cy.get('.video-container video').should('have.attr', 'muted');
+  });
+
+  it('should render track tags for subtitles', () => {
+    const content = `
+      <video src="video.mp4">
+        <track kind="subtitles" src="en.vtt" label="English" srclang="en">
+        <track kind="subtitles" src="km.vtt" label="Khmer" srclang="km">
+      </video>
+    `;
+    cy.mount(<VideoTestBench initialContent={content} />);
+
+    cy.get('video track').should('have.length', 2);
+    cy.get('video track').first().should('have.attr', 'label', 'English');
+    cy.get('video track').first().should('have.attr', 'srclang', 'en');
+  });
+
+  it('should delete the video on backspace when selected', () => {
+    const content = '<video src="video.mp4"></video>';
+    cy.mount(<VideoTestBench initialContent={content} />);
+
+    // Focus editor and select the video
+    cy.get('.tiptap-preview').find('[contenteditable="true"]').focus();
+    cy.get('.video-container video').click({ force: true });
+
+    // Check if it's selected (ProseMirror-selectednode class on the container)
+    cy.get('.video-container').should('have.class', 'ProseMirror-selectednode');
+
+    // Press Backspace on the focused editor
+    cy.focused().type('{backspace}');
+
+    // Video should be gone
+    cy.get('video').should('not.exist');
+  });
+
+  it('should maintain aspect ratio and alignment styles', () => {
+    const content = '<video src="video.mp4" align="right" width="400"></video>';
+    cy.mount(<VideoTestBench initialContent={content} />);
+
+    cy.get('.video-container').then(($el) => {
+      const style = $el.attr('style');
+      expect(style).to.contain('padding-bottom: 56.25%'); // 16:9 aspect ratio
+      expect(style).to.contain('max-width: 400px');
+      expect(style).to.contain('margin: 0px 0px 0px auto'); // right alignment
+    });
   });
 });

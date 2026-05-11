@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added unit tests for `Indent` extension covering commands, tab handlers, and backspace handlers.
 - Implemented `Video` extension for Tiptap supporting native video, audio, and iframe embeds.
 - Added type-safe interfaces for `VideoAttributes`, `SubtitleTrack`, and `VideoExtensionOptions`.
+- Added support for HTML5 tracks/subtitles in Video and Audio nodes.
+- Integrated keyboard shortcuts (Backspace/Delete) for reliable media node deletion.
+- Implemented responsive containerization with intrinsic aspect-ratio support.
 - Added comprehensive integration tests for the `Video` extension.
 
 ### Changed

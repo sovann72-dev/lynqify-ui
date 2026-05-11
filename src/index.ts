@@ -49,6 +49,7 @@ export { LineHeight } from './components/RichTextEditor/Extension/tiptap-extensi
 export { MentionStorage } from './components/RichTextEditor/Extension/mentionstorage.extension';
 export { BatchSegmentImagesExtension } from './components/RichTextEditor/Extension/BatchSegmentImages/batch-segment-images.extension';
 export { ImageResize } from './components/RichTextEditor/Extension/Image/ImageResize';
+export { Video } from './components/RichTextEditor/Videos/video.extension';
 export type { ResizeLimits } from './components/RichTextEditor/Extension/Image/ImageResize';
 export type {
   BatchImage,
