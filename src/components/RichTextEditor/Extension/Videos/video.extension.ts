@@ -206,8 +206,8 @@ export const Video = Node.create<VideoExtensionOptions>({
         key,
         props: {
           handlePaste: (view, event) => {
-            const { items } = event.clipboardData || { items: [] };
-            for (const item of items) {
+            const { items } = event.clipboardData || { items: [] as any };
+            for (const item of Array.from(items) as DataTransferItem[]) {
               const isVideo = item.type.startsWith('video/');
               const isAudio = item.type.startsWith('audio/');
 

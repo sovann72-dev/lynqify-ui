@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.14] - 2026-05-11
+
 ### Added
 
 - Added `resizeHandleClass`, `resizeBorderClass`, `resizeHandleStyle`, and `resizeBorderStyle` options to Video extension to allow custom styling of resize handles and borders.
@@ -203,7 +205,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed unused variable warnings in `DynamicBulletStyling` and `ListIndentIntegration` extensions.
 - Resolved broken path aliases and missing imports in RichTextEditor extensions.
 
-[Unreleased]: https://github.com/lynqify/lynqify-ui/compare/v1.0.13...HEAD
+[Unreleased]: https://github.com/lynqify/lynqify-ui/compare/v1.0.14...HEAD
+[1.0.14]: https://github.com/lynqify/lynqify-ui/compare/v1.0.13...v1.0.14
 [1.0.13]: https://github.com/lynqify/lynqify-ui/compare/v1.0.12...v1.0.13
 [1.0.10]: https://github.com/lynqify/lynqify-ui/compare/v1.0.9...v1.0.10
 [1.0.9]: https://github.com/lynqify/lynqify-ui/compare/v1.0.8...v1.0.9
