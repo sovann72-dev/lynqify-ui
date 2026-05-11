@@ -21,6 +21,10 @@ declare module '@tiptap/core' {
   }
 }
 
+/**
+ * Tiptap extension for rendering and managing video and audio content.
+ * Supports native HTML5 <video> and <audio> tags, as well as <iframe> embeds.
+ */
 export const Video = Node.create<VideoExtensionOptions>({
   name: 'video',
 
@@ -42,6 +46,8 @@ export const Video = Node.create<VideoExtensionOptions>({
   selectable: true,
 
   draggable: true,
+
+  atom: true,
 
   addAttributes() {
     return {
@@ -99,6 +105,20 @@ export const Video = Node.create<VideoExtensionOptions>({
           return { muted: true };
         },
       },
+      subtitles: {
+        default: [],
+        parseHTML: (element) => {
+          const tracks = Array.from(element.querySelectorAll('track'));
+          return tracks.map((track) => ({
+            src: track.getAttribute('src') || '',
+            label: track.getAttribute('label') || '',
+            srclang: track.getAttribute('srclang') || '',
+          }));
+        },
+        renderHTML: () => {
+          return {}; // Handled manually in renderHTML children
+        },
+      },
     };
   },
 
@@ -117,13 +137,26 @@ export const Video = Node.create<VideoExtensionOptions>({
   },
 
   renderHTML({ HTMLAttributes }) {
-    const { type, mediaType, align, width, ...rest } = HTMLAttributes;
+    const { type, mediaType, align, width, subtitles, ...rest } = HTMLAttributes;
 
     if (mediaType === 'audio') {
-      return ['audio', mergeAttributes(this.options.HTMLAttributes, rest)];
+      return [
+        'audio',
+        mergeAttributes(this.options.HTMLAttributes, rest),
+        ...(subtitles?.map((track: any) => [
+          'track',
+          {
+            kind: 'subtitles',
+            src: track.src,
+            label: track.label,
+            srclang: track.srclang,
+          },
+        ]) || []),
+      ];
     }
 
-    const wrapperStyle = `position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: ${width || '100%'}; margin: ${align === 'center' ? '0 auto' : align === 'right' ? '0 0 0 auto' : '0 auto 0 0'};`;
+    const widthValue = width ? (typeof width === 'number' ? `${width}px` : width) : '100%';
+    const wrapperStyle = `position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: ${widthValue}; margin: ${align === 'center' ? '0 auto' : align === 'right' ? '0 0 0 auto' : '0 auto 0 0'};`;
     const mediaStyle = `position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;`;
 
     if (type === 'embed') {
@@ -159,6 +192,15 @@ export const Video = Node.create<VideoExtensionOptions>({
           },
           rest,
         ),
+        ...(subtitles?.map((track: any) => [
+          'track',
+          {
+            kind: 'subtitles',
+            src: track.src,
+            label: track.label,
+            srclang: track.srclang,
+          },
+        ]) || []),
       ],
     ];
   },
@@ -169,6 +211,7 @@ export const Video = Node.create<VideoExtensionOptions>({
 
       const container = document.createElement('div');
       container.className = 'video-container';
+      container.contentEditable = 'false';
 
       const media = document.createElement(
         type === 'embed' ? 'iframe' : mediaType === 'audio' ? 'audio' : 'video',
@@ -180,13 +223,39 @@ export const Video = Node.create<VideoExtensionOptions>({
           media.style.cssText = '';
           return;
         }
-        container.style.cssText = `position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: ${attrs.width || '100%'}; margin: ${attrs.align === 'center' ? '0 auto' : attrs.align === 'right' ? '0 0 0 auto' : '0 auto 0 0'};`;
+        const widthValue = attrs.width
+          ? typeof attrs.width === 'number'
+            ? `${attrs.width}px`
+            : attrs.width
+          : '100%';
+        container.style.cssText = `position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: ${widthValue}; margin: ${attrs.align === 'center' ? '0 auto' : attrs.align === 'right' ? '0 0 0 auto' : '0 auto 0 0'};`;
         media.style.cssText = `position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;`;
+      };
+
+      const syncTracks = (subtitles: any[]) => {
+        // Clear existing tracks
+        Array.from(media.querySelectorAll('track')).forEach((track) => track.remove());
+        // Add new tracks
+        subtitles?.forEach((track) => {
+          const trackEl = document.createElement('track');
+          trackEl.kind = 'subtitles';
+          trackEl.src = track.src;
+          trackEl.label = track.label;
+          trackEl.srclang = track.srclang;
+          media.appendChild(trackEl);
+        });
       };
 
       const syncAttrs = (attrs: Record<string, any>) => {
         Object.entries(attrs).forEach(([key, value]) => {
-          if (key === 'type' || key === 'mediaType' || key === 'align' || key === 'width') return;
+          if (
+            key === 'type' ||
+            key === 'mediaType' ||
+            key === 'align' ||
+            key === 'width' ||
+            key === 'subtitles'
+          )
+            return;
           if (value !== null && value !== undefined && value !== false) {
             media.setAttribute(key, value === true ? '' : String(value));
           } else {
@@ -194,6 +263,7 @@ export const Video = Node.create<VideoExtensionOptions>({
           }
         });
         syncStyles(attrs);
+        if (attrs.subtitles) syncTracks(attrs.subtitles);
       };
 
       syncAttrs(node.attrs);
@@ -204,6 +274,7 @@ export const Video = Node.create<VideoExtensionOptions>({
         if (typeof getPos === 'function') {
           const { state, view } = editor;
           view.dispatch(state.tr.setSelection(NodeSelection.create(state.doc, getPos())));
+          view.focus();
         }
       });
 
@@ -224,6 +295,25 @@ export const Video = Node.create<VideoExtensionOptions>({
     };
   },
 
+  addKeyboardShortcuts() {
+    return {
+      Backspace: () => {
+        const { selection } = this.editor.state;
+        if (selection instanceof NodeSelection && selection.node.type.name === this.name) {
+          return this.editor.commands.deleteSelection();
+        }
+        return false;
+      },
+      Delete: () => {
+        const { selection } = this.editor.state;
+        if (selection instanceof NodeSelection && selection.node.type.name === this.name) {
+          return this.editor.commands.deleteSelection();
+        }
+        return false;
+      },
+    };
+  },
+
   addCommands() {
     return {
       setVideo:
@@ -236,8 +326,19 @@ export const Video = Node.create<VideoExtensionOptions>({
         },
       updateVideo:
         (options) =>
-        ({ commands }) => {
-          return commands.updateAttributes(this.name, options);
+        ({ chain, state }) => {
+          const { selection } = state;
+          if (selection instanceof NodeSelection && selection.node.type.name === this.name) {
+            return chain().updateAttributes(this.name, options).run();
+          }
+
+          const { from } = selection;
+          const node = state.doc.nodeAt(from);
+          if (node && node.type.name === this.name) {
+            return chain().setNodeSelection(from).updateAttributes(this.name, options).run();
+          }
+
+          return chain().updateAttributes(this.name, options).run();
         },
     };
   },
