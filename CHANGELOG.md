@@ -13,6 +13,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+## [1.0.13] - 2026-05-11
+
+### Fixed
+
+- Fixed missing build artifacts in the previous release by rebuilding the package.
+
 ## [1.0.12] - 2026-05-11
 
 ### Added
@@ -181,8 +187,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed unused variable warnings in `DynamicBulletStyling` and `ListIndentIntegration` extensions.
 - Resolved broken path aliases and missing imports in RichTextEditor extensions.
 
-[Unreleased]: https://github.com/lynqify/lynqify-ui/compare/v1.0.12...HEAD
-[1.0.12]: https://github.com/lynqify/lynqify-ui/compare/v1.0.11...v1.0.12
+[Unreleased]: https://github.com/lynqify/lynqify-ui/compare/v1.0.13...HEAD
+[1.0.13]: https://github.com/lynqify/lynqify-ui/compare/v1.0.12...v1.0.13
 [1.0.10]: https://github.com/lynqify/lynqify-ui/compare/v1.0.9...v1.0.10
 [1.0.9]: https://github.com/lynqify/lynqify-ui/compare/v1.0.8...v1.0.9
 [1.0.8]: https://github.com/lynqify/lynqify-ui/compare/v1.0.7...v1.0.8
