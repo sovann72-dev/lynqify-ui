@@ -13,7 +13,7 @@ export default defineConfig({
     dts({
       tsconfigPath: './tsconfig.app.json',
       insertTypesEntry: true,
-      bundleTypes: true,
+      bundleTypes: false,
     }),
   ],
   build: {

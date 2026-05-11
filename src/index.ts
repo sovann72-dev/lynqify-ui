@@ -56,3 +56,4 @@ export type {
   BatchSegmentImagesOptions,
   BatchImageGalleryProps,
 } from './components/RichTextEditor/Extension/BatchSegmentImages/batch-segment-images.types';
+export type { VideoAttributes, SubtitleTrack } from './components/RichTextEditor/Videos/types';
