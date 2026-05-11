@@ -245,7 +245,7 @@ describe('Video Extension TDD - New Features', () => {
       const videoEl = $el[0] as HTMLVideoElement;
 
       // Stub play and pause methods
-      cy.stub(videoEl, 'play').as('playStub');
+      cy.stub(videoEl, 'play').returns(Promise.resolve()).as('playStub');
 
       // Focus video
       videoEl.focus();
@@ -256,6 +256,25 @@ describe('Video Extension TDD - New Features', () => {
 
       cy.get('@playStub').should('be.called');
     });
+  });
+
+  it('should toggle play/pause on Space when the video node is selected in the editor', () => {
+    const content = '<video src="video.mp4"></video>';
+    cy.mount(<VideoTestBench initialContent={content} />);
+
+    cy.get('.video-container video').then(($el) => {
+      const videoEl = $el[0] as HTMLVideoElement;
+      cy.stub(videoEl, 'play').returns(Promise.resolve()).as('playStub');
+      cy.stub(videoEl, 'pause').as('pauseStub');
+    });
+
+    // Select the video node (NodeSelection)
+    cy.get('.video-container').click();
+
+    // The editor container should be focused, and we press Space
+    cy.get('.tiptap-preview .tiptap').trigger('keydown', { key: ' ' });
+
+    cy.get('@playStub').should('be.called');
   });
 
   it('should scroll into view when selected', () => {
@@ -310,5 +329,58 @@ describe('Video Extension TDD - New Features', () => {
       // Verify container has dragging class
       cy.get('.video-container').should('have.class', 'dragging');
     });
+  });
+
+  it('should insert a paragraph after video when document is empty', () => {
+    cy.mount(<VideoTestBench initialContent="" />);
+
+    cy.window().then((win: any) => {
+      const editor = win.editor;
+      editor.commands.setVideo({ src: 'video.mp4' });
+    });
+
+    // Verify video is inserted
+    cy.get('.video-container').should('exist');
+
+    // Verify paragraph exists after video
+    cy.get('.tiptap-preview [contenteditable="true"] > *')
+      .last()
+      .should('have.prop', 'tagName', 'P');
+  });
+
+  it('should not disappear when Tab is pressed on focused video', () => {
+    const content = '<video src="video.mp4"></video>';
+    cy.mount(<VideoTestBench initialContent={content} />);
+
+    // Select video to focus it
+    cy.get('.video-container video').click({ force: true });
+
+    // Press Tab
+    cy.get('.video-container').trigger('keydown', { key: 'Tab', keyCode: 9 });
+
+    // Verify video still exists
+    cy.get('.video-container').should('exist');
+  });
+
+  it('should retain playback time after resize', () => {
+    const content = '<video src="video.mp4"></video>';
+    cy.mount(<VideoTestBench initialContent={content} />);
+
+    // Set playback time
+    cy.get('.video-container video').then(($video) => {
+      const video = $video[0] as HTMLVideoElement;
+      video.currentTime = 10;
+    });
+
+    // Simulate resize by calling updateVideo
+    cy.window().then((win: any) => {
+      const editor = win.editor;
+      // Select the video node
+      editor.commands.setNodeSelection(0);
+      editor.commands.updateVideo({ width: '400px' });
+    });
+
+    // Verify playback time is retained
+    cy.get('.video-container video').should('have.prop', 'currentTime', 10);
   });
 });

@@ -31,11 +31,16 @@ declare module '@tiptap/core' {
  */
 export const Video = Node.create<VideoExtensionOptions>({
   name: 'video',
+  priority: 110,
 
   addOptions() {
     return {
       inline: false,
       HTMLAttributes: {},
+      resizeHandleClass: '',
+      resizeBorderClass: '',
+      resizeHandleStyle: {},
+      resizeBorderStyle: {},
     };
   },
 
@@ -305,6 +310,20 @@ export const Video = Node.create<VideoExtensionOptions>({
 
         if (container.classList.contains('ProseMirror-selectednode')) {
           container.style.borderColor = '#3b82f6';
+
+          if (this.options.resizeBorderStyle) {
+            Object.entries(this.options.resizeBorderStyle).forEach(([key, value]) => {
+              container.style.setProperty(key, value);
+            });
+          }
+          if (this.options.resizeBorderClass) {
+            container.classList.add(this.options.resizeBorderClass);
+          }
+        } else {
+          container.style.borderColor = 'transparent';
+          if (this.options.resizeBorderClass) {
+            container.classList.remove(this.options.resizeBorderClass);
+          }
         }
       };
 
@@ -373,7 +392,14 @@ export const Video = Node.create<VideoExtensionOptions>({
       if (mediaType !== 'audio') {
         ['nw', 'ne', 'sw', 'se'].forEach((dir) => {
           const handle = document.createElement('div');
-          handle.className = `video-resize-handle video-resize-handle-${dir}`;
+          handle.className = `video-resize-handle video-resize-handle-${dir} ${this.options.resizeHandleClass || ''}`;
+
+          if (this.options.resizeHandleStyle) {
+            Object.entries(this.options.resizeHandleStyle).forEach(([key, value]) => {
+              handle.style.setProperty(key, value);
+            });
+          }
+
           container.appendChild(handle);
 
           handle.addEventListener('mousedown', (e) => {
@@ -382,6 +408,8 @@ export const Video = Node.create<VideoExtensionOptions>({
 
             const startX = e.clientX;
             const startWidth = container.offsetWidth;
+
+            let currentWidth = startWidth;
 
             const onMouseMove = (moveEvent: MouseEvent) => {
               const diffX = moveEvent.clientX - startX;
@@ -394,15 +422,31 @@ export const Video = Node.create<VideoExtensionOptions>({
               }
 
               newWidth = Math.max(100, Math.min(newWidth, 1200));
+              currentWidth = newWidth;
 
-              if (typeof getPos === 'function') {
-                editor.view.dispatch(editor.state.tr.setNodeAttribute(getPos(), 'width', newWidth));
-              }
+              // Update DOM directly to avoid flicker
+              container.style.maxWidth = `${newWidth}px`;
             };
 
             const onMouseUp = () => {
               document.removeEventListener('mousemove', onMouseMove);
               document.removeEventListener('mouseup', onMouseUp);
+
+              if (typeof getPos === 'function') {
+                const videoEl = media as HTMLVideoElement;
+                const currentTime = videoEl.currentTime;
+
+                editor.view.dispatch(
+                  editor.state.tr.setNodeAttribute(getPos(), 'width', currentWidth),
+                );
+
+                // Restore playback time if it was reset
+                setTimeout(() => {
+                  if (videoEl.currentTime !== currentTime) {
+                    videoEl.currentTime = currentTime;
+                  }
+                }, 0);
+              }
             };
 
             document.addEventListener('mousemove', onMouseMove);
@@ -480,11 +524,21 @@ export const Video = Node.create<VideoExtensionOptions>({
         const keyEvent = e as KeyboardEvent;
         if (keyEvent.key === ' ') {
           e.preventDefault();
-          const videoEl = media as HTMLVideoElement;
-          if (videoEl.paused) {
-            videoEl.play();
-          } else {
-            videoEl.pause();
+          e.stopPropagation();
+          if (type !== 'embed' && mediaType === 'video') {
+            const videoEl = media as HTMLVideoElement;
+            if (videoEl.paused) {
+              videoEl.play().catch(() => {});
+            } else {
+              videoEl.pause();
+            }
+          } else if (mediaType === 'audio') {
+            const audioEl = media as HTMLAudioElement;
+            if (audioEl.paused) {
+              audioEl.play().catch(() => {});
+            } else {
+              audioEl.pause();
+            }
           }
         }
       });
@@ -631,9 +685,27 @@ export const Video = Node.create<VideoExtensionOptions>({
         }
         return false;
       },
+      Tab: () => {
+        const { selection } = this.editor.state;
+        if (selection instanceof NodeSelection && selection.node.type.name === this.name) {
+          return true; // Prevent default Tab behavior when video is focused
+        }
+        return false;
+      },
       ' ': () => {
         const { selection } = this.editor.state;
         if (selection instanceof NodeSelection && selection.node.type.name === this.name) {
+          const dom = this.editor.view.nodeDOM(selection.from);
+          if (dom instanceof HTMLElement) {
+            const mediaEl = dom.querySelector('video') || dom.querySelector('audio');
+            if (mediaEl) {
+              if (mediaEl.paused) {
+                mediaEl.play().catch(() => {});
+              } else {
+                mediaEl.pause();
+              }
+            }
+          }
           return true; // Prevent removal on Space
         }
         return false;
@@ -645,7 +717,22 @@ export const Video = Node.create<VideoExtensionOptions>({
     return {
       setVideo:
         (options) =>
-        ({ commands }) => {
+        ({ state, dispatch, commands }) => {
+          const { doc, tr, schema } = state;
+          const isEmpty =
+            doc.childCount === 1 &&
+            doc.firstChild?.type.name === 'paragraph' &&
+            doc.firstChild.content.size === 0;
+
+          if (isEmpty && dispatch) {
+            const videoNode = schema.nodes[this.name].create(options);
+            const pNode = schema.nodes.paragraph.create();
+
+            tr.replaceWith(0, doc.content.size, [videoNode, pNode]);
+            dispatch(tr);
+            return true;
+          }
+
           return commands.insertContent({
             type: this.name,
             attrs: options,
