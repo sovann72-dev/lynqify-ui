@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Isolated and architected an independent "Preview App" in `src/preview/` for manual extension verification.
+- Developed a premium preview UI with a comprehensive toolbar (Bold, Italic, Headings, Lists, Tables, Indentation, Media).
+- Integrated `vitest` for architecture testing with 9 core rules enforcing project isolation (Preview, Cypress, components vs tiptap).
+- Created dedicated `vite.preview.config.ts` to host the preview app on port 45333, avoiding conflicts with Cypress.
+
+### Changed
+
+- Refactored project configuration (Vite, TSConfig) to support decoupled library, preview, and test environments.
+- Renamed architecture tests to follow `.test.ts` naming convention.
+- Simplified root `index.html` to serve as the entry point for the Preview application.
+
 ## [1.0.11] - 2026-05-11
 
 ### Added
