@@ -24,6 +24,7 @@ declare module '@tiptap/core' {
 /**
  * Tiptap extension for rendering and managing video and audio content.
  * Supports native HTML5 <video> and <audio> tags, as well as <iframe> embeds.
+ * Includes logic for visual feedback during drag-and-drop.
  */
 export const Video = Node.create<VideoExtensionOptions>({
   name: 'video',
@@ -156,7 +157,7 @@ export const Video = Node.create<VideoExtensionOptions>({
     }
 
     const widthValue = width ? (typeof width === 'number' ? `${width}px` : width) : '100%';
-    const wrapperStyle = `position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: ${widthValue}; margin: ${align === 'center' ? '0 auto' : align === 'right' ? '0 0 0 auto' : '0 auto 0 0'};`;
+    const wrapperStyle = `position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: ${widthValue}; margin: ${align === 'center' ? '0 auto' : align === 'right' ? '0 0 0 auto' : '0 auto 0 0'}; transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out;`;
     const mediaStyle = `position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;`;
 
     if (type === 'embed') {
@@ -205,6 +206,10 @@ export const Video = Node.create<VideoExtensionOptions>({
     ];
   },
 
+  /**
+   * Defines how the video node is rendered in the editor.
+   * Includes logic for selection, attribute synchronization, and drag-and-drop shrinking.
+   */
   addNodeView() {
     return ({ node, editor, getPos }) => {
       const { type, mediaType } = node.attrs;
@@ -228,7 +233,7 @@ export const Video = Node.create<VideoExtensionOptions>({
             ? `${attrs.width}px`
             : attrs.width
           : '100%';
-        container.style.cssText = `position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: ${widthValue}; margin: ${attrs.align === 'center' ? '0 auto' : attrs.align === 'right' ? '0 0 0 auto' : '0 auto 0 0'};`;
+        container.style.cssText = `position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: ${widthValue}; margin: ${attrs.align === 'center' ? '0 auto' : attrs.align === 'right' ? '0 0 0 auto' : '0 auto 0 0'}; transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out;`;
         media.style.cssText = `position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;`;
       };
 
@@ -268,6 +273,18 @@ export const Video = Node.create<VideoExtensionOptions>({
 
       syncAttrs(node.attrs);
       container.appendChild(media);
+
+      container.addEventListener('dragstart', () => {
+        container.classList.add('dragging');
+        container.style.transform = 'scale(0.8)';
+        container.style.opacity = '0.6';
+      });
+
+      container.addEventListener('dragend', () => {
+        container.classList.remove('dragging');
+        container.style.transform = '';
+        container.style.opacity = '';
+      });
 
       media.addEventListener('click', (e) => {
         e.preventDefault();
