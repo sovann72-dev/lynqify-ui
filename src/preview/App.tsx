@@ -302,8 +302,8 @@ const App: FC = () => {
       </div>
 
       <div className="stats">
-        <span>Characters: {editor.storage.characterCount.characters()}</span>
-        <span>Words: {editor.storage.characterCount.words()}</span>
+        <span>Characters: {editor.storage.characterCount?.characters?.() ?? 0}</span>
+        <span>Words: {editor.storage.characterCount?.words?.() ?? 0}</span>
       </div>
 
       <div className="content-preview">{content}</div>

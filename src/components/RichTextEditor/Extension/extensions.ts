@@ -35,7 +35,7 @@ import { DynamicBulletStyling } from '@/components/RichTextEditor/Extension/List
 import { ListIndentIntegration } from '@/components/RichTextEditor/Extension/list-indent-integration.extension';
 import { FontSize } from '@/components/RichTextEditor/Extension/tiptap-extension-fontsize';
 import { LineHeight } from '@/components/RichTextEditor/Extension/tiptap-extension-lineheight';
-import { Video } from '@/components/RichTextEditor/Videos/video.extension';
+import { Video } from '@/components/RichTextEditor/Extension/Videos/video.extension';
 
 export const ALL_EXTENSIONS = [
   Bold,
@@ -120,5 +120,9 @@ export const BASE_EXTENSIONS = [
   Video,
   // Must be last to have highest keyboard shortcut priority
 
+  CharacterCount,
+  Placeholder.configure({
+    placeholder: 'Write something …',
+  }),
   IndentExtension,
 ];
