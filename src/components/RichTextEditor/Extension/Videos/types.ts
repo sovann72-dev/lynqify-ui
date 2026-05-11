@@ -26,4 +26,8 @@ export interface VideoAttributes {
 export interface VideoExtensionOptions {
   inline: boolean; // Whether the video node behaves as an inline or block element
   HTMLAttributes: Record<string, any>; // Default HTML attributes applied to the outer wrapper
+  resizeHandleClass?: string; // Custom class for resize handles
+  resizeBorderClass?: string; // Custom class for resize border
+  resizeHandleStyle?: Record<string, string>; // Custom style for resize handles
+  resizeBorderStyle?: Record<string, string>; // Custom style for resize border
 }

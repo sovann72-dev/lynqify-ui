@@ -117,12 +117,12 @@ export const BASE_EXTENSIONS = [
   }),
 
   CustomLink,
-  Video,
-  // Must be last to have highest keyboard shortcut priority
-
   CharacterCount,
   Placeholder.configure({
     placeholder: 'Write something …',
   }),
   IndentExtension,
+
+  Video,
+  // Must be last to have highest keyboard shortcut priority
 ];
