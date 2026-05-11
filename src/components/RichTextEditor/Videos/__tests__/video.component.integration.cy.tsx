@@ -189,4 +189,21 @@ describe('Video Extension Integration Tests', () => {
       expect(style).to.contain('margin: 0px 0px 0px auto'); // right alignment
     });
   });
+
+  it('should apply shrinking style during drag', () => {
+    const content = '<video src="video.mp4"></video>';
+    cy.mount(<VideoTestBench initialContent={content} />);
+
+    // Trigger dragstart on the video container
+    cy.get('.video-container').trigger('dragstart');
+
+    // Check for 'dragging' class
+    cy.get('.video-container').should('have.class', 'dragging');
+
+    // Trigger dragend
+    cy.get('.video-container').trigger('dragend');
+
+    // Should NOT have the dragging class anymore
+    cy.get('.video-container').should('not.have.class', 'dragging');
+  });
 });
