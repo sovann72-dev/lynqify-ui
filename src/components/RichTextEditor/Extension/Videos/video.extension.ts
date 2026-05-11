@@ -344,11 +344,18 @@ export const Video = Node.create<VideoExtensionOptions>({
             sharedDragPlaybackTime = null; // Clear it!
           }
           if (typeof getPos === 'function') {
-            editor.view.dispatch(
-              editor.state.tr
-                .setNodeAttribute(getPos(), 'videoWidth', videoEl.videoWidth)
-                .setNodeAttribute(getPos(), 'videoHeight', videoEl.videoHeight),
-            );
+            const pos = getPos();
+            const { doc } = editor.state;
+            if (pos !== undefined && pos >= 0 && pos < doc.content.size) {
+              const nodeAtPos = doc.nodeAt(pos);
+              if (nodeAtPos && nodeAtPos.type.name === 'video') {
+                editor.view.dispatch(
+                  editor.state.tr
+                    .setNodeAttribute(pos, 'videoWidth', videoEl.videoWidth)
+                    .setNodeAttribute(pos, 'videoHeight', videoEl.videoHeight),
+                );
+              }
+            }
           }
         });
       }
@@ -404,7 +411,13 @@ export const Video = Node.create<VideoExtensionOptions>({
       }
 
       container.addEventListener('dragstart', (e: DragEvent) => {
-        if (media.contains(e.target as Node)) {
+        const dragHandle = container.querySelector('.video-drag-handle');
+        if (dragHandle) {
+          if (!dragHandle.contains(e.target as Element)) {
+            e.preventDefault();
+            return;
+          }
+        } else if (media.contains(e.target as Element)) {
           e.preventDefault();
           return;
         }
