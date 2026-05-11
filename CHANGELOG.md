@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Implemented comprehensive integration tests for list indentation and dynamic styling (Vitest & Cypress).
 - Added comprehensive unit and integration tests for `ImageResize` extension (Vitest & Cypress).
 - Added unit tests for `Indent` extension covering commands, tab handlers, and backspace handlers.
+- Implemented `Video` extension for Tiptap supporting native video, audio, and iframe embeds.
+- Added type-safe interfaces for `VideoAttributes`, `SubtitleTrack`, and `VideoExtensionOptions`.
+- Added comprehensive integration tests for the `Video` extension.
 
 ### Changed
 
