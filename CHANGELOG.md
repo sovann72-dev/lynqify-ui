@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+### Fixed
+
+### Changed
+
+## [1.0.12] - 2026-05-11
+
+### Added
+
 - Added resolution detection for video nodes (`videoWidth`, `videoHeight`) in `Video` extension.
 - Implemented a custom drag ghost scaled to 25% of the original element size.
 - Added Space key handling for play/pause toggling on focused video elements.
@@ -26,7 +34,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed Video extension drag handle not working in reality by explicitly setting `draggable = true` on the handle element.
 - Resolved TypeScript errors in Video extension by casting `EventTarget` to `Element` instead of `Node`.
 - Fixed stale tests in `video.component.integration.cy.tsx` to align with new drag handle behavior and aspect-ratio styling.
-
 - Isolated and architected an independent "Preview App" in `src/preview/` for manual extension verification.
 - Developed a premium preview UI with a comprehensive toolbar (Bold, Italic, Headings, Lists, Tables, Indentation, Media).
 - Integrated `vitest` for architecture testing with 9 core rules enforcing project isolation (Preview, Cypress, components vs tiptap).
@@ -174,8 +181,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed unused variable warnings in `DynamicBulletStyling` and `ListIndentIntegration` extensions.
 - Resolved broken path aliases and missing imports in RichTextEditor extensions.
 
-[Unreleased]: https://github.com/lynqify/lynqify-ui/compare/v1.0.11...HEAD
-[1.0.11]: https://github.com/lynqify/lynqify-ui/compare/v1.0.10...v1.0.11
+[Unreleased]: https://github.com/lynqify/lynqify-ui/compare/v1.0.12...HEAD
+[1.0.12]: https://github.com/lynqify/lynqify-ui/compare/v1.0.11...v1.0.12
 [1.0.10]: https://github.com/lynqify/lynqify-ui/compare/v1.0.9...v1.0.10
 [1.0.9]: https://github.com/lynqify/lynqify-ui/compare/v1.0.8...v1.0.9
 [1.0.8]: https://github.com/lynqify/lynqify-ui/compare/v1.0.7...v1.0.8
