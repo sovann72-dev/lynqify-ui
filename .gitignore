@@ -24,3 +24,7 @@ dist-ssr
 *.sw?
 
 *.env
+
+# AI Agent directories
+.agents/
+scratch/
