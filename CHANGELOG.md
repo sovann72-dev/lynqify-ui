@@ -9,7 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Added `resizeHandleClass`, `resizeBorderClass`, `resizeHandleStyle`, and `resizeBorderStyle` options to Video extension to allow custom styling of resize handles and borders.
+
 ### Fixed
+
+- Fixed video insertion behavior to add an empty paragraph after the video when inserted into an empty document.
+- Fixed video resizing to prevent flickering by updating DOM `maxWidth` directly on `mousemove`.
+- Fixed video playback reset issue to retain `currentTime` after resizing the node.
+- Fixed `Tab` key interception for focused videos by adjusting extension registration priority to prevent conflicts with list indentation.
+- Fixed space key playback toggle issue where a space character would incorrectly be inserted when video natively gains focus.
 
 ### Changed
 
