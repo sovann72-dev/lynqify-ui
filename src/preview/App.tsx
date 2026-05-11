@@ -8,15 +8,76 @@ import { BASE_EXTENSIONS } from '@/components/RichTextEditor/Extension/extension
  */
 const App: FC = () => {
   const [content, setContent] = useState<string>(`
-    <h1>Lynqify Editor Preview</h1>
-    <p>This is a <strong>premium</strong> rich text editor experience built with Tiptap and custom extensions.</p>
-    <ul>
-      <li>Custom indentation support</li>
-      <li>Dynamic bullet styling</li>
-      <li>Image resizing</li>
-      <li>Video embedding</li>
-    </ul>
-    <p>Try out the toolbar buttons above!</p>
+<p>Cover Page</p>
+<p>
+  <strong>Project Title:</strong>
+  <em
+    >Enhancing Neural Plasticity Through Multi-Modal Interventions in Aging
+    Adults: A Randomized Controlled Trial</em
+  >
+</p>
+<p>
+  <strong>Principal Investigator (PI):</strong> [Your Name, PhD]<br /><strong
+    >Institution:</strong
+  >
+  [Your University or Research Center]<br /><strong>Funding Mechanism:</strong>
+  NIH R01 Research Project Grant<br /><strong>Proposed Project Period:</strong>
+  24 months<br /><strong>Total Direct Costs Requested:</strong> [To be
+  determined]<br /><strong>Keywords:</strong> Cognitive giaging, nueral
+  plasticity, fMRI, EEG, cognitive trianang, physical exercise, nutritional
+  supplementation
+</p>
+<p><strong>Collaborating Institutions:</strong></p>
+<ul>
+  <li data-style="line-height: inherit">
+    <p>[Institution A] – Neuroimaging Core</p>
+  </li>
+  <li data-style="line-height: inherit">
+    <p>[Institution B] – Exercise Physiology Unit</p>
+  </li>
+  <li data-style="line-height: inherit">
+    <p>[Institution C] – Nutrition and Metabolm Laboratory</p>
+    <div
+      class="video-container"
+      style="
+        position: relative;
+        padding-bottom: 56.25%;
+        height: 0px;
+        overflow: hidden;
+        max-width: 100%;
+        margin: 0px auto;
+        transition:
+          transform 0.2s ease-in-out,
+          opacity 0.2s ease-in-out;
+      "
+    >
+      <video
+        src="https://stream.mux.com/VcmKA6aqzIzlg3MayLJDnbF55kX00mds028Z65QxvBYaA.m3u8"
+        controls="true"
+        style="
+          position: absolute;
+          top: 0px;
+          left: 0px;
+          width: 100%;
+          height: 100%;
+          border: 0px;
+        "
+      ></video>
+    </div>
+  </li>
+</ul>
+<p>
+  <strong>Contact Information:</strong><br />Email:
+  <a
+    target="_blank"
+    rel="noopener noreferrer nofollow"
+    href="mailto:aslam.hafizuddin@example.com"
+    >tiptap@example.com</a
+  ><br />Phone: +1 777-9999-8888<br />Address: Jl. Merpati No. 24, Kelurahan
+  Menteng, Avendix 10340, Pluto
+</p>
+<p></p>
+<p></p>
   `);
 
   const editor = useEditor({
