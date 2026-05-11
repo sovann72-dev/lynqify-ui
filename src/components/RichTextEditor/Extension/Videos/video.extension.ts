@@ -404,6 +404,10 @@ export const Video = Node.create<VideoExtensionOptions>({
       }
 
       container.addEventListener('dragstart', (e: DragEvent) => {
+        if (media.contains(e.target as Node)) {
+          e.preventDefault();
+          return;
+        }
         container.classList.add('dragging');
         container.style.opacity = '0.6';
 
@@ -459,7 +463,8 @@ export const Video = Node.create<VideoExtensionOptions>({
       });
 
       media.addEventListener('keydown', (e) => {
-        if (e.key === ' ') {
+        const keyEvent = e as KeyboardEvent;
+        if (keyEvent.key === ' ') {
           e.preventDefault();
           const videoEl = media as HTMLVideoElement;
           if (videoEl.paused) {
@@ -494,7 +499,7 @@ export const Video = Node.create<VideoExtensionOptions>({
           syncStyles(currentNode.attrs);
         },
         stopEvent: (event) => {
-          if (media.contains(event.target as Node)) {
+          if (media.contains(event.target as unknown as globalThis.Node)) {
             if (event.type.startsWith('drag')) {
               return true;
             }
