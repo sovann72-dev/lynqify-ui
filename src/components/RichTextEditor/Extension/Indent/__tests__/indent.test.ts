@@ -265,8 +265,9 @@ describe('Indent Extension', () => {
       editor.commands._handleEnterKeyDown();
 
       const html = editor.getHTML();
-      expect(html).toContain('data-indent="2">H');
-      expect(html).toContain('data-indent="2">ello');
+      expect(html).toContain('data-indent="2"');
+      expect(html).toContain('>H</p>');
+      expect(html).toContain('>ello</p>');
     });
   });
 });

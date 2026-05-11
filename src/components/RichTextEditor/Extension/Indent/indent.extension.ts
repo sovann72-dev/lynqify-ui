@@ -128,7 +128,7 @@ export const IndentExtension = Extension.create<IndentOptions>({
 
           let tr: Transaction | null = null;
 
-          newState.doc.descendants((node, pos) => {
+          newState.tr.doc.descendants((node, pos) => {
             const isIndentedTextInsideDocument =
               isTextNode(node.type.name) && (node?.attrs?.indent ?? 0) > 0;
             if (!isIndentedTextInsideDocument) return;
@@ -169,11 +169,14 @@ export const IndentExtension = Extension.create<IndentOptions>({
         types: this.options.types ?? ['orderedList', 'bulletList', 'paragraph', 'heading'],
         attributes: {
           indent: {
-            default: 1,
-            parseHTML: (element) => parseInt(element.getAttribute('data-indent') || '1', 10),
+            default: 0,
+            parseHTML: (element) => parseInt(element.getAttribute('data-indent') || '0', 10),
             renderHTML: (attributes) => {
               if (!attributes?.indent) return {};
-              return { style: `padding-left: ${attributes.indent * 20}px` };
+              return {
+                'data-indent': attributes.indent,
+                style: `padding-left: ${attributes.indent * 20}px`,
+              };
             },
           },
         },
