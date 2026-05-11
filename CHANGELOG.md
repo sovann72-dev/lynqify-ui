@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added automatic scroll into view when a video node is selected.
 - Implemented playback time retention across drag-and-drop operations.
 - Added a dedicated drag handle to video nodes to separate dragging from playback interaction.
+- Added GitHub Actions workflows for CI (lint, test) and Release (build, publish to NPM).
+- Added CodeRabbit configuration file.
 
 ### Fixed
 
@@ -31,6 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Refactored project configuration (Vite, TSConfig) to support decoupled library, preview, and test environments.
 - Renamed architecture tests to follow `.test.ts` naming convention.
 - Isolated and architected an independent "Preview App" in `src/preview/` with its own `index.html`.
+- Refined Video extension drag behavior to strictly require the drag handle, preventing accidental drags when interacting with video controls.
 
 ## [1.0.11] - 2026-05-11
 
