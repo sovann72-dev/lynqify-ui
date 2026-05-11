@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.11] - 2026-05-11
+
 ### Added
 
 - Implemented visual feedback (shrink effect) and smooth transitions during drag-and-drop for the `Video` extension.
@@ -140,7 +142,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed unused variable warnings in `DynamicBulletStyling` and `ListIndentIntegration` extensions.
 - Resolved broken path aliases and missing imports in RichTextEditor extensions.
 
-[Unreleased]: https://github.com/lynqify/lynqify-ui/compare/v1.0.10...HEAD
+[Unreleased]: https://github.com/lynqify/lynqify-ui/compare/v1.0.11...HEAD
+[1.0.11]: https://github.com/lynqify/lynqify-ui/compare/v1.0.10...v1.0.11
 [1.0.10]: https://github.com/lynqify/lynqify-ui/compare/v1.0.9...v1.0.10
 [1.0.9]: https://github.com/lynqify/lynqify-ui/compare/v1.0.8...v1.0.9
 [1.0.8]: https://github.com/lynqify/lynqify-ui/compare/v1.0.7...v1.0.8
