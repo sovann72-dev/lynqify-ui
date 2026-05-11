@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.15] - 2026-05-11
+
 ### Fixed
 
 - Optimized `dragover` plugin in `Video` extension to avoid redundant transaction dispatches when the drop position hasn't changed.
@@ -210,7 +212,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed unused variable warnings in `DynamicBulletStyling` and `ListIndentIntegration` extensions.
 - Resolved broken path aliases and missing imports in RichTextEditor extensions.
 
-[Unreleased]: https://github.com/lynqify/lynqify-ui/compare/v1.0.14...HEAD
+[Unreleased]: https://github.com/lynqify/lynqify-ui/compare/v1.0.15...HEAD
+[1.0.15]: https://github.com/lynqify/lynqify-ui/compare/v1.0.14...v1.0.15
 [1.0.14]: https://github.com/lynqify/lynqify-ui/compare/v1.0.13...v1.0.14
 [1.0.13]: https://github.com/lynqify/lynqify-ui/compare/v1.0.12...v1.0.13
 [1.0.10]: https://github.com/lynqify/lynqify-ui/compare/v1.0.9...v1.0.10
