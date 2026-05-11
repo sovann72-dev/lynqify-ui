@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Added `resizeHandleClass`, `resizeBorderClass`, `resizeHandleStyle`, and `resizeBorderStyle` options to Video extension to allow custom styling of resize handles and borders.
+- Added `onUpload` hook to `Video` extension to support custom file upload logic with automatic transition from local Blob URLs to permanent URLs.
+- Added `onVideoResolved` hook to `Video` extension to notify consumers when video metadata (dimensions) is resolved.
 
 ### Fixed
 
@@ -18,8 +20,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed video playback reset issue to retain `currentTime` after resizing the node.
 - Fixed `Tab` key interception for focused videos by adjusting extension registration priority to prevent conflicts with list indentation.
 - Fixed space key playback toggle issue where a space character would incorrectly be inserted when video natively gains focus.
+- Fixed TypeScript resolution issues in `Video` extension by using `import type` for interfaces in Vite/Cypress environments.
+- Fixed a bug where `0` position for the drop indicator was incorrectly treated as falsy.
+- Resolved scoping issues for `handleFilePaste` in `Video` extension by moving it to a standalone helper function.
+- Resolved class implementation errors in `VideoNodeView` by correctly implementing the ProseMirror `NodeView` interface.
 
 ### Changed
+
+- Refactored `Video` extension to follow "Deep Module" architecture, encapsulating all DOM, event, and lifecycle logic into a dedicated `VideoNodeView` class.
 
 ## [1.0.13] - 2026-05-11
 
