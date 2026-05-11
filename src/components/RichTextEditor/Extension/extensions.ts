@@ -103,6 +103,7 @@ export const BASE_EXTENSIONS = [
   CustomBulletList, // T009: BulletList with indent attribute
   // No custom keymap, just dynamic styling
   DynamicBulletStyling,
+  Video,
   ImageResize,
   ListIndentIntegration, // T029: Indent attribute transfer (FR-020, FR-021, FR-023)
 
@@ -122,7 +123,4 @@ export const BASE_EXTENSIONS = [
     placeholder: 'Write something …',
   }),
   IndentExtension,
-
-  Video,
-  // Must be last to have highest keyboard shortcut priority
 ];
