@@ -1,0 +1,7 @@
+# CodeRabbit Configuration
+# For more options, see: https://docs.coderabbit.ai/
+
+language: "en"
+reviews:
+  profile: "chill"
+  collapse_walkthrough: false
