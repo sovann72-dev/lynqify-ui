@@ -72,4 +72,24 @@ describe('CustomLink Integration Tests', () => {
     cy.get('a').should('not.exist');
     cy.get('p').should('have.text', 'New Text');
   });
+
+  it('should support target and rel attributes', () => {
+    const content =
+      '<p><a href="https://example.com" target="_blank" rel="noopener noreferrer">External Link</a></p>';
+    cy.mount(<LinkTestBench initialContent={content} />);
+
+    cy.get('a')
+      .should('have.attr', 'target', '_blank')
+      .and('have.attr', 'rel', 'noopener noreferrer');
+  });
+
+  it('should NOT allow javascript: protocol', () => {
+    // Note: Tiptap Link extension should handle this if configured correctly.
+    // If not, our test will fail and we'll fix it.
+    const content = '<p><a href="javascript:alert(1)">Dangerous Link</a></p>';
+    cy.mount(<LinkTestBench initialContent={content} />);
+
+    // Tiptap Link extension removes the whole link mark for dangerous protocols by default.
+    cy.get('a').should('not.exist');
+  });
 });

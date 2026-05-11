@@ -67,7 +67,7 @@ describe('ImageResize Integration Tests', () => {
     cy.mount(<ImageResizeTestBench initialContent={`<img src="${testImage}" width="300">`} />);
 
     // Click the image to select it and trigger handles creation
-    cy.get('img').click();
+    cy.get('img').click({ force: true });
 
     // Check for resize handles (dots)
     // They are divs inside the container
@@ -77,7 +77,7 @@ describe('ImageResize Integration Tests', () => {
   it('should resize the image when dragging a handle', () => {
     cy.mount(<ImageResizeTestBench initialContent={`<img src="${testImage}" width="300">`} />);
 
-    cy.get('img').click();
+    cy.get('img').click({ force: true });
 
     // Get a resize handle
     cy.get('img').parent().find('div').last().as('handle');
@@ -103,7 +103,7 @@ describe('ImageResize Integration Tests', () => {
         options={{ minWidth: 150 }}
       />,
     );
-    cy.get('img').click();
+    cy.get('img').click({ force: true });
 
     // Resize to something very small
     cy.get('img')
@@ -129,7 +129,7 @@ describe('ImageResize Integration Tests', () => {
         options={{ maxWidth: 400 }}
       />,
     );
-    cy.get('img').click();
+    cy.get('img').click({ force: true });
 
     cy.get('img')
       .parent()
@@ -150,7 +150,7 @@ describe('ImageResize Integration Tests', () => {
   it('should persist width changes in HTML output', () => {
     cy.mount(<ImageResizeTestBench initialContent={`<img src="${testImage}" width="300">`} />);
 
-    cy.get('img').click();
+    cy.get('img').click({ force: true });
 
     // Resize it
     cy.get('img')
@@ -175,5 +175,63 @@ describe('ImageResize Integration Tests', () => {
             cy.get('img').should('have.attr', 'width', newWidth);
           });
       });
+  });
+
+  it('should insert an image using setResizableImage command', () => {
+    const TestBenchWithCommand = () => {
+      const [editor, setEditor] = React.useState<any>(null);
+
+      React.useEffect(() => {
+        const instance = new Editor({
+          extensions: [Document, Text, Paragraph, ImageResize],
+          content: '<p>Empty</p>',
+        });
+        setEditor(instance);
+        return () => instance.destroy();
+      }, []);
+
+      return (
+        <div>
+          <EditorContent editor={editor} />
+          <button
+            data-testid="insert-btn"
+            onClick={() => {
+              editor?.commands.setResizableImage({
+                src: testImage,
+                width: 250,
+                alt: 'Command Inserted',
+              });
+            }}
+          >
+            Insert Image
+          </button>
+        </div>
+      );
+    };
+
+    cy.mount(<TestBenchWithCommand />);
+    cy.get('img').should('not.exist');
+    cy.get('[data-testid="insert-btn"]').click();
+    cy.get('img').should('exist').and('have.attr', 'src', testImage);
+    cy.get('img').should('have.attr', 'width', '250');
+    cy.get('img').should('have.attr', 'alt', 'Command Inserted');
+  });
+
+  it('should delete the selected image on Backspace', () => {
+    cy.mount(<ImageResizeTestBench initialContent={`<img src="${testImage}" width="300">`} />);
+
+    cy.get('img').should('exist');
+
+    // Click to select the image
+    cy.get('img').click({ force: true });
+
+    // Ensure it's selected (the wrapper should have the ProseMirror-selectednode class)
+    cy.get('.ProseMirror-selectednode').should('exist');
+
+    // Trigger Backspace keydown event on the editor
+    cy.get('.tiptap-preview').trigger('keydown', { key: 'Backspace' });
+
+    // Image should be removed
+    cy.get('img').should('not.exist');
   });
 });

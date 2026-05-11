@@ -4,13 +4,14 @@ import Document from '@tiptap/extension-document';
 import Text from '@tiptap/extension-text';
 import { EditorContent } from '@tiptap/react';
 import { CustomParagraph } from '../custom-paragraph.extension';
+import { IndentExtension } from '../Indent/indent.extension';
 
 const ParagraphTestBench = ({ initialContent = '' }: { initialContent?: string }) => {
   const [editor, setEditor] = React.useState<Editor | null>(null);
 
   React.useEffect(() => {
     const instance = new Editor({
-      extensions: [Document, Text, CustomParagraph],
+      extensions: [Document, Text, CustomParagraph, IndentExtension],
       content: initialContent,
     });
 
@@ -60,6 +61,7 @@ describe('CustomParagraph Integration Tests', () => {
     // Check HTML output in the preview area instead of the live editor DOM
     // since NodeView doesn't apply the style attribute directly.
     cy.get('pre').should('contain', '--indent-level: 3');
+    cy.get('pre').should('contain', 'padding-left: 60px');
   });
 
   it('should handle zero indent correctly', () => {
@@ -68,5 +70,23 @@ describe('CustomParagraph Integration Tests', () => {
 
     cy.get('p').should('have.attr', 'data-indent', '0');
     cy.get('p').should('not.have.css', 'padding-left', '20px');
+  });
+
+  it('should persist indent level when splitting a paragraph with Enter', () => {
+    // Note: This requires IndentExtension for the keyboard shortcut if we want to test the full flow.
+    // But CustomParagraph alone should handle basic split if Tiptap is configured to keep attributes.
+    // We'll add IndentExtension to the test bench to be sure.
+    const content = '<p data-indent="2">Split me</p>';
+    cy.mount(<ParagraphTestBench initialContent={content} />);
+
+    cy.get('p').should('have.attr', 'data-indent', '2');
+
+    // Click at the end and press Enter
+    cy.get('.tiptap-preview').click().type('{enter}');
+
+    // Should now have two paragraphs with indent 2
+    cy.get('p').should('have.length', 2);
+    cy.get('p').eq(0).should('have.attr', 'data-indent', '2');
+    cy.get('p').eq(1).should('have.attr', 'data-indent', '2');
   });
 });

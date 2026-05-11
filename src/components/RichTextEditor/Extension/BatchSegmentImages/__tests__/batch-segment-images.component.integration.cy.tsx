@@ -14,7 +14,10 @@ const MockGalleryNodeView = ({
   onAdd,
   onDelete,
   onImageClick,
+  maxImageAmount,
 }: BatchImageGalleryProps) => {
+  const isMaxReached = maxImageAmount !== undefined && images.length >= maxImageAmount;
+
   return (
     <div className="gallery-container p-4 border rounded">
       <div className="flex gap-2 mb-2">
@@ -22,6 +25,7 @@ const MockGalleryNodeView = ({
           <div
             key={img.id}
             data-testid={`image-item-${index}`}
+            data-focused={focusedImageIndex === index}
             className={`p-2 border ${focusedImageIndex === index ? 'border-blue-500' : 'border-gray-300'}`}
             onClick={() => onImageClick?.(img)}
           >
@@ -42,10 +46,13 @@ const MockGalleryNodeView = ({
       <button
         data-testid="add-btn"
         onClick={onAdd}
-        className={`p-2 border ${focusedImageIndex === null ? 'border-blue-500' : 'border-gray-300'}`}
+        disabled={isMaxReached}
+        data-focused={focusedImageIndex === null}
+        className={`p-2 border ${focusedImageIndex === null ? 'border-blue-500' : 'border-gray-300'} ${isMaxReached ? 'opacity-50 cursor-not-allowed' : ''}`}
       >
         Add Image
       </button>
+      {isMaxReached && <div data-testid="max-msg">Max reached</div>}
     </div>
   );
 };
@@ -55,13 +62,17 @@ const TestBench = ({
   onAdd,
   onRemove,
   onImageClick,
+  maxImageAmount,
+  initialImageRegistry,
 }: {
   initialImages?: BatchImage[];
-  onAdd?: () => void;
-  onRemove?: () => void;
-  onImageClick?: () => void;
+  onAdd?: (params: any) => void;
+  onRemove?: (params: any) => void;
+  onImageClick?: (params: any) => void;
+  maxImageAmount?: number;
+  initialImageRegistry?: Map<string, BatchImage[]>;
 }) => {
-  const [editor, setEditor] = React.useState<any>(null);
+  const [editor, setEditor] = React.useState<Editor | null>(null);
 
   React.useEffect(() => {
     const instance = new Editor({
@@ -70,9 +81,11 @@ const TestBench = ({
         Text,
         BatchSegmentImagesExtension.configure({
           nodeView: MockGalleryNodeView,
-          onAdd: onAdd ? () => onAdd() : undefined,
-          onRemove: onRemove ? () => onRemove() : undefined,
-          onImageClick: onImageClick ? () => onImageClick() : undefined,
+          onAdd: onAdd,
+          onRemove: onRemove,
+          onImageClick: onImageClick,
+          maxImageAmount,
+          initialImageRegistry,
         }),
       ],
       content: '',
@@ -103,6 +116,9 @@ const TestBench = ({
   return (
     <div className="p-4">
       <EditorContent editor={editor} />
+      <div data-testid="selection-pos" className="hidden">
+        {editor.state.selection.from}
+      </div>
     </div>
   );
 };
@@ -205,24 +221,160 @@ describe('BatchSegmentImages Integration Tests', () => {
     cy.get('@onImageClick').should('have.been.called');
   });
 
-  it('should render the gallery with images', () => {
-    const onAdd = cy.stub().as('onAdd');
-    const onImageClick = cy.stub().as('onImageClick');
-    const onRemove = cy.stub().as('onRemove');
+  it('should exit the gallery with keyboard arrows', () => {
     const images: BatchImage[] = [{ id: '1', src: mockImageDataUrl, alt: 'Image 1' }];
 
-    cy.mount(
-      <TestBench
-        initialImages={images}
-        onAdd={onAdd}
-        onImageClick={onImageClick}
-        onRemove={onRemove}
-      />,
-    );
+    // We need an editor with text around the gallery to verify exit
+    const TestBenchWithSurroundings = () => {
+      const [editor, setEditor] = React.useState<Editor | null>(null);
+
+      React.useEffect(() => {
+        const instance = new Editor({
+          extensions: [
+            Document,
+            Text,
+            BatchSegmentImagesExtension.configure({
+              nodeView: MockGalleryNodeView,
+              onAdd: () => {},
+            }),
+          ],
+          content: '<p>Before</p><p>After</p>',
+        });
+
+        setEditor(instance);
+
+        return () => {
+          instance.destroy();
+        };
+      }, []);
+
+      const insertedRef = React.useRef(false);
+
+      React.useEffect(() => {
+        if (editor && !insertedRef.current) {
+          insertedRef.current = true;
+          // Insert between paragraphs
+          editor.commands.insertBatchImages({
+            batchId: 'test-batch',
+            images: images,
+          });
+        }
+      }, [editor]);
+
+      if (!editor) return null;
+
+      return (
+        <div className="p-4">
+          <EditorContent editor={editor} />
+          <div data-testid="selection-pos" className="hidden">
+            {editor.state.selection.from}
+          </div>
+        </div>
+      );
+    };
+
+    cy.mount(<TestBenchWithSurroundings />);
 
     cy.wait(1000);
-    cy.get('.gallery-container').should('exist').click();
-    cy.get('[data-testid="image-item-0"]').should('exist').and('contain', 'Image 1');
-    cy.get('[data-testid="add-btn"]').should('exist');
+
+    // Initial position should be at start of first paragraph (1)
+    // After insertion, gallery is at pos 8 (p size 7 + 1)
+    // After click, selection is at 8
+    cy.get('.gallery-container').click();
+
+    // Verify initial focus on Add button (null)
+    cy.get('[data-testid="add-btn"]').should('have.attr', 'data-focused', 'true');
+
+    // Press ArrowRight to exit right
+    cy.get('.gallery-container').trigger('keydown', { key: 'ArrowRight' });
+
+    // Node should lose focus
+    cy.get('.gallery-container').should('not.have.class', 'ProseMirror-selectednode');
+
+    // Re-focus node
+    cy.get('.gallery-container').click();
+    cy.get('[data-testid="add-btn"]').should('have.attr', 'data-focused', 'true');
+
+    // Go to first image
+    cy.get('.gallery-container').trigger('keydown', { key: 'ArrowLeft' });
+    cy.get('[data-testid="image-item-0"]').should('have.attr', 'data-focused', 'true');
+
+    // Press ArrowLeft to exit left
+    cy.get('.gallery-container').trigger('keydown', { key: 'ArrowLeft' });
+
+    // Node should lose focus
+    cy.get('.gallery-container').should('not.have.class', 'ProseMirror-selectednode');
+  });
+
+  it('should respect maxImageAmount', () => {
+    const images: BatchImage[] = [
+      { id: '1', src: mockImageDataUrl, alt: 'Image 1' },
+      { id: '2', src: mockImageDataUrl, alt: 'Image 2' },
+    ];
+
+    cy.mount(<TestBench initialImages={images} maxImageAmount={2} />);
+
+    cy.wait(1000);
+    cy.get('[data-testid="add-btn"]').should('be.disabled');
+    cy.get('[data-testid="max-msg"]').should('exist').and('contain', 'Max reached');
+  });
+
+  it('should use initialImageRegistry if provided', () => {
+    const images: BatchImage[] = [{ id: 'reg-1', src: mockImageDataUrl, alt: 'Registry Image' }];
+    const registry = new Map<string, BatchImage[]>();
+    registry.set('reg-batch', images);
+
+    const TestBenchWithRegistry = () => {
+      const [editor, setEditor] = React.useState<Editor | null>(null);
+
+      React.useEffect(() => {
+        const instance = new Editor({
+          extensions: [
+            Document,
+            Text,
+            BatchSegmentImagesExtension.configure({
+              nodeView: MockGalleryNodeView,
+              initialImageRegistry: registry,
+            }),
+          ],
+          content: '',
+        });
+
+        setEditor(instance);
+
+        return () => {
+          instance.destroy();
+        };
+      }, []);
+
+      const insertedRef = React.useRef(false);
+
+      React.useEffect(() => {
+        if (editor && !insertedRef.current) {
+          insertedRef.current = true;
+          // Insert the node with the batchId from registry
+          editor.commands.insertContent({
+            type: 'batchSegmentImages',
+            attrs: {
+              batchId: 'reg-batch',
+              images: [], // Images should be pulled from registry
+            },
+          });
+        }
+      }, [editor]);
+
+      if (!editor) return null;
+
+      return (
+        <div className="p-4">
+          <EditorContent editor={editor} />
+        </div>
+      );
+    };
+
+    cy.mount(<TestBenchWithRegistry />);
+
+    cy.wait(1000);
+    cy.get('[data-testid="image-item-0"]').should('exist').and('contain', 'Registry Image');
   });
 });
