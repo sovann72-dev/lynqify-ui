@@ -164,10 +164,7 @@ describe('Video Extension TDD - New Features', () => {
 
     cy.get('.video-container video').click({ force: true });
 
-    cy.get('.video-container').then(($el) => {
-      const initialWidth = $el.width() || 0;
-      const initialHeight = $el.height() || 0;
-
+    cy.get('.video-container').then(() => {
       cy.get('.video-resize-handle-se').trigger('mousedown', {
         which: 1,
         clientX: 400,

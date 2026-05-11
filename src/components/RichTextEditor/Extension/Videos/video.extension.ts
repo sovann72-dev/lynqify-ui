@@ -365,6 +365,7 @@ export const Video = Node.create<VideoExtensionOptions>({
         const dragHandle = document.createElement('div');
         dragHandle.className = 'video-drag-handle';
         dragHandle.innerHTML = '⋮⋮';
+        dragHandle.draggable = true;
         container.appendChild(dragHandle);
       }
 
